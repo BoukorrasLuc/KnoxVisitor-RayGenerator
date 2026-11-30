@@ -1,3 +1,284 @@
 # Ray Generator — mod Project Zomboid (Build 42)
 
-Un générateur fait maison, copié sur une source d'énergie extraterrestre. En cours de fabrication (0.1.0).
+<img src="docs/images/affiche.png" width="320" alt="Ray Generator">
+
+Un générateur fait maison, rouge et chrome, monté avec des pièces de récupération dans le style des années 50.
+Il marche aux **cellules** au lieu de l'essence : **pas de fumées toxiques**, il peut tourner dans la maison, et les
+zombies l'entendent à peine. Il est meilleur qu'un générateur du jeu, mais pas infini.
+
+Version **0.1.0** · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
+Identifiants : Mod ID `RayGenerator` · Workshop ID pas encore publié.
+L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
+
+## Aperçu
+
+| | Objet | Ce que c'est |
+|---|---|---|
+| <img src="docs/images/icone_raygenerator.png" width="64" alt="Générateur à rayons"> | **Générateur à rayons** (`RayGenerator.RayGenerator`) | Le générateur. Se pose, se branche et se ramasse comme un générateur du jeu. 40 kg, à porter à deux mains. |
+| <img src="docs/images/icone_raycell.png" width="64" alt="Cellule à rayons"> | **Cellule à rayons** (`RayGenerator.RayCell`) | Son carburant : 20 cellules pour un plein. |
+| <img src="docs/images/icone_raygeneratormagazine.png" width="64" alt="Revue"> | **L'Énergie de demain, vol. 1 : le générateur à rayons** (`RayGenerator.RayGeneratorMagazine`) | La revue qui apprend à l'assembler. |
+
+<img src="docs/images/rendu_jeu.png" width="480" alt="Le générateur à rayons en 3D">
+
+*Le modèle « Le Bocal » vu comme dans le jeu (caméra au sud-est) : caisse d'acier rouge à deux cadrans, batterie de
+voiture sanglée devant, gros bocal de verre dans une cage chromée, ampoule verte au sommet. Rendu maison en Python,
+pas une capture du jeu.*
+
+<details><summary>Plus d'images</summary>
+
+<img src="docs/images/rendu_choix_v1.png" width="480" alt="Le choix V1 du joueur">
+
+*La version choisie par le joueur (page des choix, rendu du sud-ouest, avant la texture usée).*
+</details>
+
+## Installer
+
+1. Copier le dossier `mod/` dans `~/Zomboid/Workshop/RayGenerator` (ou un lien symbolique vers lui). Pas encore
+   sur le Workshop.
+2. Menu principal > Mods : cocher **Ray Generator**. Pour une partie existante : Charger > choisir la partie >
+   « Choisir les mods ».
+3. Dépendances : aucune. Va bien avec **Knox Visitor** (le Cœur du Visiteur, l'original) et **Retro Ray Gun** (ses
+   cellules marchent aussi), sans les demander.
+
+## Où le trouver
+
+Le générateur lui-même ne se trouve jamais : **on le fabrique**. La revue et quelques cellules se trouvent, rarement.
+
+### Sur la carte
+
+<img src="docs/images/ou_trouver.png" width="640" alt="Carte du comté : magasins d'électronique et quincailleries">
+
+*Exemples de magasins d'électronique et de quincailleries (pas tous).*
+
+| Objet | Où chercher | Villes | Chance |
+|---|---|---|---|
+| Revue (`RayGenerator.RayGeneratorMagazine`) | caisses militaires des bureaux de l'armée (`ArmyStorageElectronics`) | bases de l'armée | ≈ 1,2 % par caisse |
+| | étagères métalliques des magasins d'électronique (`ElectricianTools`) | Louisville, Riverside, Muldraugh, West Point, Fallas Lake, Brandenburg, Ekron | ≈ 0,9 % par étagère |
+| | étagères des quincailleries (`ToolStoreBooks`) | 42 quincailleries | ≈ 0,7 % par étagère |
+| | dépôts de l'armée (`ArmyStorageElectronics`) | 18 dépôts | ≈ 0,5 % par meuble |
+| | présentoirs à magazines (`MagazineRackMixed`) | épiceries, stations-service, pharmacies | ≈ 0,1 à 0,2 % par présentoir |
+| | caisse des générateurs (`CrateGenerator`) | magasins d'électronique | ≈ 0,01 % (cette caisse est rarement choisie par le jeu) |
+| Cellule à rayons (`RayGenerator.RayCell`) | caisses militaires des bureaux de l'armée | bases de l'armée | ≈ 3,2 % par caisse |
+| | étagères métalliques des magasins d'électronique | (comme ci-dessus) | ≈ 2,4 % par étagère |
+| | dépôts de l'armée | 18 dépôts | ≈ 1,3 % par meuble |
+
+Chances de `loot_chance.py` (préréglage Apocalypse, rareté par défaut) : chaque objet d'une liste est tiré à part,
+plusieurs fois par meuble. L'option de partie « Multiplicateur de butin du générateur à rayons » les multiplie
+(0 = jamais).
+
+### Le fabriquer
+
+| Recette | Compétence | Outils | Ingrédients (où les trouver) |
+|---|---|---|---|
+| **Assembler un générateur à rayons** (`RGEN_AssembleRayGenerator`) | Électricité 5 | tournevis, clé (gardés) | 1 générateur du jeu en état de marche (n'importe lequel ; le nouveau garde son état), 1 batterie de voiture (chargée ou pas), 2 Amplificateurs, 4 Fils électriques, 15 Pièces électroniques, 1 Ampoule verte |
+| **Fabriquer des cellules à rayons** (`RGEN_MakeRayCells`) | Électricité 2 | tournevis | la moitié de la charge d'une Pile, 2 Pièces électroniques → 4 cellules |
+| **Fabriquer des cellules à rayons (batterie de voiture)** (`RGEN_MakeRayCellsCarBattery`) | Électricité 3 | tournevis | 2 % de la charge d'une batterie de voiture, 2 Pièces électroniques → 4 cellules |
+
+- La recette du générateur s'apprend en lisant la revue, ou d'office au niveau 8 en Électricité.
+- Le générateur du jeu pèse 40 kg : on le tient **à deux mains** pendant la recette.
+- Un plein coûte 2,5 piles (ou 10 % d'une batterie de voiture) et 10 Pièces électroniques.
+- Les cellules coûtent comme celles du Retro Ray Gun.
+
+## Dans le jeu
+
+1. **Poser** le générateur à rayons (le lâcher par terre), puis clic droit > **Générateur** > **Brancher**
+   (Électricité 3 ou la revue du jeu sur les générateurs), comme un générateur du jeu.
+2. **Charger** : clic droit > Générateur > **Insérer des cellules** > *1 cellule*, *5 cellules* ou *Remplir*. Les
+   cellules des sacs portés sont d'abord mises dans l'inventaire. On peut le faire générateur allumé. Une cellule =
+   5 % (avec 20 cellules par plein). Grisé quand il est plein ou sans cellules.
+3. **Allumer** : clic droit > Générateur > **Allumer**. Il alimente la maison comme un générateur du jeu (même
+   portée, mêmes appareils).
+4. **Infos** : clic droit > Générateur > **Infos** : cellules restantes, état, autonomie à la consommation actuelle,
+   appareils branchés.
+5. **Réparer** avec des Pièces électroniques (menu du jeu), éteint. **Ramasser** : débranché ; il garde sa charge.
+
+« Ajouter du carburant » n'existe pas pour ce générateur : il refuse l'essence.
+
+### Options de partie (page « Ray Generator »)
+
+| Option | Défaut | Plage | Effet |
+|---|---|---|---|
+| Cellules pour un plein (`CellsPerTank`) | 20 | 5 à 100 | une cellule vaut 1/N du plein ; un plein dure comme un plein d'essence |
+| Pas de fumées toxiques (`NoFumes`) | oui | oui / non | non : il fume comme un générateur du jeu |
+| Accepter les cellules du Retro Ray Gun (`RayGunCells`) | oui | oui / non | sans le mod Retro Ray Gun, ne change rien |
+| Multiplicateur de butin du générateur à rayons (`LootMultiplier`) | 1 | 0 à 5 | revue et cellules ; tirages futurs seulement |
+
+## Comment ça marche
+
+En une phrase : c'est un générateur du jeu, avec notre modèle, notre bruit et notre usure, dont l'essence est
+remplacée par des cellules, et dont le serveur efface les fumées.
+
+- **Un vrai générateur** : l'objet a l'étiquette `base:generator` et une tuile ; posé, le jeu en fait un
+  `IsoGenerator` (vérifié : `IsoGridSquare.AddWorldInventoryItem`, 42.22.2). Le jeu retrouve le type d'objet par le
+  nom de la tuile (`IsoGenerator.getGeneratorItemType`) : bruit (`SoundRadius = 4`, divisé par 2 dans une pièce),
+  usure (`ConditionLowerChanceOneIn = 120`) et objet rendu au ramassage viennent de notre objet (vérifié :
+  `IsoGenerator.update`, `ISTakeGenerator.lua`).
+- **La tuile** `appliances_misc_01_1` (générateur rouge tourné vers le sud) : aucun objet du jeu ne l'utilise et le
+  jeu remplace les générateurs de la carte par un générateur neuf à la tuile `_0` (vérifié : `MOGenerator.lua`).
+- **Le modèle 3D** : un bloc de script `spriteModel` qui porte le nom de la tuile ; le jeu relie ces blocs aux tuiles
+  au démarrage, après la lecture des scripts, puis dessine le modèle à la place de l'image (vérifié :
+  `GameWindow.initShared`, `SpriteModels.fromScriptManager`, `SpriteModelsFile$Tileset.initSprites`,
+  `IsoObject.render`). ⏳ jamais vu en jeu.
+- **Les cellules** : le réservoir du jeu fait toujours 10 (vérifié : `IsoGenerator.getMaxFuel`) ; une cellule ajoute
+  10/20. La consommation est celle du jeu : (0,02 + appareils) × option `GeneratorFuelConsumption` par heure.
+- **Insérer des cellules** : l'option « Ajouter du carburant » est ajoutée par une fonction Lua que le menu Java
+  appelle (`ISWorldObjectContextMenu.onAddFuelGenerator`, appelée par `ISWorldObjectContextMenuLogic.doGeneratorMenu`) :
+  on ne l'ajoute pas pour notre générateur, et l'action du jeu `ISAddFuel` est refusée. Notre action
+  `RGEN_InsertCellsAction` retire les cellules et ajoute la charge dans `complete()`, qui tourne en solo ou sur le
+  serveur (vérifié : `LuaTimedActionNew.complete`, `NetTimedAction.set/parse`).
+- **Pas de fumées** : seul un générateur rend un bâtiment toxique (vérifié : seuls `IsoGenerator` et le réseau
+  appellent `IsoBuilding.setToxic`) ; dans un bâtiment toxique, un personnage sans masque se fatigue puis perd de la
+  vie (vérifié : `IsoGameCharacter.updateInternal`). Le serveur efface le drapeau à chaque tick si un générateur à
+  rayons allumé est dans le bâtiment et qu'aucun générateur à essence n'y tourne.
+- **Fenêtre d'infos** : le jeu appelle `ISGeneratorInfoWindow.getRichText` par son nom ; on la remplace pour notre
+  générateur.
+- **Les sons** : le générateur en marche a les sons du générateur du jeu. Le jeu les choisit par la propriété
+  `GeneratorSound` de la tuile, qui ne peut prendre qu'une valeur déjà connue des tuiles (vérifié :
+  `IsoGenerator.getSoundPrefix`, `PropertyContainer.set`, `TilePropertyAliasMap.getIDFromPropertyValue`).
+
+## Compatibilité
+
+- **Multijoueur** : prévu (le serveur décide), ⏳ pas testé ; voir [Multijoueur](#multijoueur). Serveur :
+  `Mods=RayGenerator` dans le .ini.
+- **Partie existante** : peut être ajouté en cours de partie (nouvel objet, nouvelles recettes) ⏳.
+- **Retirer le mod** : les générateurs à rayons posés deviennent des générateurs rouges du jeu (même tuile) ⏳ ;
+  ceux des inventaires et les cellules disparaissent. Faire une copie de la sauvegarde avant.
+- **Ce que le mod change dans le jeu de base** : aucun fichier remplacé ; fonctions enveloppées, qui ne changent
+  rien pour les autres générateurs : `ISAddFuel.isValid`, `ISAddFuel.complete`,
+  `ISWorldObjectContextMenu.onAddFuelGenerator`, `ISWorldObjectContextMenu.doAddFuelGenerator`,
+  `ISGeneratorInfoWindow.getRichText`, `ISGeneratorInfoWindow.setObject`.
+- **Mods en conflit connus** : aucun. Un mod qui utiliserait la tuile `appliances_misc_01_1` pour son propre
+  générateur entrerait en conflit.
+- **Ray Saber** : ses cellules ne vont pas dans ce générateur (elles se rechargent sur le chargeur du jeu, qu'il
+  peut alimenter : ce serait un générateur sans fin). Le générateur peut alimenter ce chargeur.
+
+## Multijoueur
+
+Pour les joueurs, rien ne change.
+
+| Quoi | Qui l'exécute |
+|---|---|
+| Poser, brancher, allumer, consommation, usure, ramasser | le jeu (serveur) |
+| Insérer des cellules | le joueur lance l'action ; le **serveur** revérifie, retire les cellules, ajoute la charge et l'envoie à tous |
+| Refuser l'essence | le joueur (menu) et le serveur (action du jeu refusée) |
+| Effacer les fumées | le **serveur** (le drapeau est envoyé à tous) |
+| Protéger la charge | le **serveur** annule toute hausse qui ne vient pas des cellules (valeur envoyée par un client modifié, essence) |
+| Modèle 3D, menu, fenêtre d'infos | chaque joueur |
+
+- Administrateur : rien à régler. Une commande de debug qui remplit le réservoir sera annulée sur ce générateur.
+- Tester à plusieurs : « Héberger » depuis le menu, puis un deuxième ordinateur qui rejoint (le mod copié dans son
+  `Zomboid/mods/`). Lire `console.txt` des deux ordinateurs.
+- État : ⏳ jamais testé en multijoueur.
+
+## Limites connues
+
+- On entend le **son du générateur à essence** du jeu quand il tourne (pour les joueurs ; les zombies n'entendent
+  que 4 cases). Une tuile à nous permettrait nos propres sons (piste : la tuile créée en Lua du Cœur du Visiteur).
+- Le titre « Groupe électrogène » des infobulles du menu est remplacé par « Générateur à rayons » ; l'infobulle de
+  la tuile au survol reste celle du jeu.
+- Réservoir et portée : ceux du jeu (codés en dur ou communs à tous les générateurs).
+- Comme tout générateur du jeu, très abîmé (20 % ou moins) il peut prendre feu ou exploser.
+
+## Langues
+
+| Langue | Code | Fichiers |
+|---|---|---|
+| Français | FR | `media/lua/shared/Translate/FR/*.json` |
+| Anglais | EN | `media/lua/shared/Translate/EN/*.json` |
+
+## Questions fréquentes
+
+- **Je ne vois pas la recette ?** Il faut lire la revue (ou Électricité 8), avoir Électricité 5, et tenir un générateur
+  du jeu à deux mains, avec les autres pièces dans l'inventaire.
+- **« Insérer des cellules » est grisé ?** Le générateur est plein, ou vous n'avez pas de Cellules à rayons.
+- **Je ne trouve jamais la revue ?** Elle est rare exprès : voir [Où le trouver](#où-le-trouver), ou montez
+  Électricité jusqu'à 8.
+- **Il fait le bruit d'un moteur ?** Oui, le son du jeu (voir Limites connues) ; les zombies, eux, ne l'entendent
+  qu'à 4 cases.
+- **Puis-je retirer le mod ?** Voir [Compatibilité](#compatibilité).
+
+## Signaler un bug
+
+Donner : la version du jeu, la version du mod, la liste des mods actifs, et les lignes autour de l'erreur dans
+`~/Zomboid/console.txt` (lignes `[RayGenerator]` en mode `-debug`). Essayer d'abord avec ce mod seul.
+
+## Pour développer
+
+| Dossier / fichier | Rôle |
+|---|---|
+| `mod/` | le mod tel que le jeu le lit (`Contents/mods/RayGenerator/42/…`, `workshop.txt`, `preview.png`) |
+| `dev/modele/modele_jeu.py` | modèle « Le Bocal » dans le repère du jeu et texture usée (`make_energie.py` = constructeur du choix) |
+| `make_assets.py` | icônes, textures de la cellule et de la revue, affiche, aperçu, son, images du README |
+| `dev/test_raygen.lua` | banc d'essai hors jeu |
+| `docs/plan_0.1.md` | les choix de la 0.1.0 et leurs raisons |
+
+Régénérer : `python3 -I -B dev/modele/modele_jeu.py` puis `python3 -I -B make_assets.py`. Vérifier que le
+constructeur rend bien le choix du joueur : `python3 -I -B dev/modele/modele_jeu.py --verifier=<dossier>` (écrit
+`copie_v1.x` et `tex_copie_v1.png`, identiques octet pour octet au choix). Tests : `lua dev/test_raygen.lua` et
+`lua dev/test_raygen.lua --mutations`. Carte : `pz_where.py --list ElectricianTools ToolStoreBooks --json` puis
+`pz_map.py --from-where … --overview` (skill pz-mod-docs). Installer : lien symbolique
+`~/Zomboid/Workshop/RayGenerator` → `mod/`.
+
+## Sources et outils
+
+Tout ce sur quoi le mod s'appuie. Quand les sources se contredisent, c'est le code du jeu qui a raison.
+
+### Ressources de tiers incluses
+
+Aucune : modèle, textures, icônes, affiche et son sont générés par les scripts du dépôt. La cellule et la revue au
+sol réutilisent les maillages du jeu `WorldItems/Battery` et `WorldItems/Magazine`.
+
+### Code du jeu (42.22.2)
+
+| Comportement | Vérifié dans |
+|---|---|
+| Objet générateur → `IsoGenerator` au sol | `IsoGridSquare.AddWorldInventoryItem`, `IsoGenerator.<init>`, `setInfoFromItem` |
+| Type d'objet retrouvé par la tuile ; bruit, usure | `IsoGenerator.getGeneratorSpriteToType`, `getGeneratorItemType`, `update` |
+| Générateurs de la carte → tuile `_0` | `media/lua/server/Map/MapObjects/MOGenerator.lua` |
+| Réservoir 10, `setFuel` borné et envoyé | `IsoGenerator.getMaxFuel`, `setFuel`, `syncIsoObjectReceive` |
+| Fumées toxiques | `IsoGenerator.setActivated`, `update`, `IsoGameCharacter.updateInternal` |
+| Lien tuile → modèle 3D | `GameWindow.initShared`, `SpriteModelManager.init`, `SpriteModels.fromScriptManager`, `BaseScriptObject.getScriptObjectName`, `SpriteModelsFile$Tileset.initSprites` |
+| Sons du générateur | `IsoGenerator.getSoundPrefix`, `PropertyContainer.set`, `TilePropertyAliasMap` |
+| Menu du générateur | `ISWorldObjectContextMenuLogic.doGeneratorMenu`, `media/lua/client/ISUI/ISWorldObjectContextMenu.lua` |
+| Actions en multijoueur | `LuaTimedActionNew.complete`, `NetTimedAction.set/parse`, `PZNetKahluaTableImpl.save` |
+| Recherche d'objets par type complet | `ItemContainer.compareType` |
+| Butin | `media/lua/server/Items/ProceduralDistributions.lua`, `Distributions.lua` |
+| Ingrédients | `media/scripts/generated/items/normal.txt`, `drainable.txt` |
+
+### Documentation et outils de la communauté
+
+| Source | Rôle pour ce mod |
+|---|---|
+| Umbrella (stubs EmmyLua 42.22) | chaque méthode Lua appelée par le mod |
+| pz-scripts-data | clés des scripts d'objets et de recettes |
+
+### Mods d'autres auteurs étudiés
+
+| Mod (numéro Workshop) | Ce qui a servi |
+|---|---|
+| Plysken Solar Revolution | idée : un `IsoGenerator` de mod réglé par Lua (lu dans la recherche `E_energie.md`, rien de repris) |
+
+### Outils
+
+| Outil | Rôle |
+|---|---|
+| `dev/modele/modele_jeu.py`, `make_energie.py`, `preview_model.py` | modèle, texture, rendus |
+| `make_assets.py` | images et son |
+| `dev/test_raygen.lua` | banc d'essai |
+| `KnoxVisitor-RayGun/dev/jdis.py` | lecture du code du jeu (jar), sans décompilateur |
+| skill pz-mod-docs : `pz_where.py`, `loot_chance.py`, `pz_map.py`, `pz_style.py`, `check_readme.py` | où trouver, chances, carte (fichiers de carte du jeu), style des textures, contrôle du README |
+
+### Recherches
+
+- `docs/plan_0.1.md` : choix de la 0.1.0.
+- Recherche moteur sur les générateurs (`E_energie.md`, série Knox Visitor) et repère des modèles de la soucoupe
+  (`docs/soucoupe.md`, dépôt KnoxVisitor, branche `v0.1/soucoupe`).
+
+### Tests en jeu
+
+Rien encore : voir [CHANGELOG.md](CHANGELOG.md). Fichier à lire après un test : `~/Zomboid/console.txt`.
+
+### Droits
+
+© 2026 fb1cc8d3. Tous droits réservés (dépôt privé). Rien n'est repris d'une marque, d'un film ou d'un jeu.
+Project Zomboid est un jeu de The Indie Stone ; ce mod n'est pas officiel.
