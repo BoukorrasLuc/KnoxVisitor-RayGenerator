@@ -1,0 +1,86 @@
+/*
+    Ray Generator : les recettes (catégorie Électricité).
+
+    - Assembler le générateur à rayons : recette à apprendre avec la revue RayGenerator.RayGeneratorMagazine,
+      ou d'office au niveau 8 en Électricité. Il faut savoir faire Électricité 5.
+      Un générateur du jeu (n'importe lequel, en état de marche : le nouveau garde son état), une batterie de
+      voiture (chargée ou pas : elle sert de pièce), 2 Amplificateurs, 4 Fils électriques, 15 Pièces
+      électroniques, 1 Ampoule verte ; tournevis et clé gardés. Le générateur se tient à deux mains : on fait la
+      recette en le portant. Le générateur à rayons fabriqué arrive dans les mains (ou au sol : il est alors posé).
+    - Cellules à rayons : on paie avec la CHARGE d'une pile (le nombre compte des utilisations : une pile en a
+      environ 142, donc 71 = la moitié) ou d'une batterie de voiture (100 000 : 2000 = 2 %), comme les cellules
+      du Retro Ray Gun. Liste de batteries de voiture écrite à la main (pas l'étiquette base:carbattery) : la
+      cellule du Ray Saber porte cette étiquette et ne doit pas servir ici.
+    mode:keep = l'outil n'est pas consommé.
+*/
+module RayGenerator
+{
+    imports { Base }
+
+    craftRecipe RGEN_AssembleRayGenerator
+    {
+        timedAction = MakingElectrical,
+        time = 800,
+        NeedToBeLearn = true,
+        AutoLearnAny = Electricity:8,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        SkillRequired = Electricity:5,
+        xpAward = Electricity:60,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeVeryLight],
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.Generator;Base.Generator_Yellow;Base.Generator_Blue;Base.Generator_Old] flags[NoBrokenItems;InheritCondition],
+            item 1 [Base.CarBattery1;Base.CarBattery2;Base.CarBattery3] flags[ItemCount],
+            item 2 [Base.Amplifier] flags[NoBrokenItems],
+            item 4 [Base.ElectricWire],
+            item 15 [Base.ElectronicsScrap],
+            item 1 [Base.LightBulbGreen] flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 RayGenerator.RayGenerator,
+        }
+    }
+
+    craftRecipe RGEN_MakeRayCells
+    {
+        timedAction = MakingElectrical,
+        time = 120,
+        Tags = InHandCraft,
+        category = Electrical,
+        SkillRequired = Electricity:2,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeVeryLight],
+            item 71 [Base.Battery],
+            item 2 [Base.ElectronicsScrap],
+        }
+        outputs
+        {
+            item 4 RayGenerator.RayCell,
+        }
+    }
+
+    craftRecipe RGEN_MakeRayCellsCarBattery
+    {
+        timedAction = MakingElectrical,
+        time = 120,
+        Tags = InHandCraft,
+        category = Electrical,
+        SkillRequired = Electricity:3,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeVeryLight],
+            item 2000 [Base.CarBattery1;Base.CarBattery2;Base.CarBattery3],
+            item 2 [Base.ElectronicsScrap],
+        }
+        outputs
+        {
+            item 4 RayGenerator.RayCell,
+        }
+    }
+}

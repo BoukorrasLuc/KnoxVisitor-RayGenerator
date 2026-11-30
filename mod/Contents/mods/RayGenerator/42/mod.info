@@ -1,5 +1,7 @@
 name=Ray Generator
 id=RayGenerator
 description=A home-built 1950s-style generator copied from an alien power source. It runs on energy cells, gives off no fumes and is quiet. Goes with Knox Visitor (optional).
+poster=poster.png
+icon=icon.png
 modversion=0.1.0
 versionMin=42.22

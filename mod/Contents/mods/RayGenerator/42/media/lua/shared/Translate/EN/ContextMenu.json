@@ -1,0 +1,6 @@
+{
+    "ContextMenu_RGEN_InsertCells": "Insert Cells",
+    "ContextMenu_RGEN_InsertOne": "1 cell",
+    "ContextMenu_RGEN_InsertN": "%1 cells",
+    "ContextMenu_RGEN_InsertAll": "Fill up: %1 cells"
+}

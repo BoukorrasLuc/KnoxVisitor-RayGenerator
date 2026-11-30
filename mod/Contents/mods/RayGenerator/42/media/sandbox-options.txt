@@ -1,0 +1,24 @@
+VERSION = 1,
+/* Ray Generator : options de partie (page « Ray Generator »). Lues en Lua par RayGenerator.sandbox("Nom", défaut)
+   (lua/shared/RayGenerator/RGEN_Core.lua). */
+
+/* Nombre de cellules pour un plein. Le réservoir du jeu ne change pas : une cellule vaut 1/N du plein. */
+option RayGenerator.CellsPerTank {
+    page = RayGenerator, translation = RayGenerator_CellsPerTank,
+    type = integer, min = 5, max = 100, default = 20,
+}
+/* Le générateur à rayons ne fait pas de fumées toxiques dans un bâtiment. */
+option RayGenerator.NoFumes {
+    page = RayGenerator, translation = RayGenerator_NoFumes,
+    type = boolean, default = true,
+}
+/* Avec le mod Retro Ray Gun : ses Cellules d'énergie marchent aussi (une cellule chacune). */
+option RayGenerator.RayGunCells {
+    page = RayGenerator, translation = RayGenerator_RayGunCells,
+    type = boolean, default = true,
+}
+/* Multiplie la fréquence de la revue et des cellules dans le butin (0 = jamais). */
+option RayGenerator.LootMultiplier {
+    page = RayGenerator, translation = RayGenerator_LootMultiplier,
+    type = double, min = 0.0, max = 5.0, default = 1.0,
+}

@@ -1,0 +1,7 @@
+{
+    "IGUI_RGEN_Type": "Ray Generator",
+    "IGUI_RGEN_Cells": "Cells: %1 / %2 (%3%%)",
+    "IGUI_RGEN_NoFumes": "Electric: no fumes, it can run indoors.",
+    "IGUI_RGEN_HoursLeft": "Runtime: about %1 h",
+    "IGUI_RGEN_DaysLeft": "Runtime: about %1 days"
+}

@@ -1,0 +1,45 @@
+/*
+    Ray Generator : les modèles 3D.
+
+    Le générateur posé : modèle « Le Bocal » (dev/modele/modele_jeu.py), repère des .x du jeu (+X ouest, +Y haut,
+    +Z sud, 1 unité = 1 m = 1 case), origine au sol au centre de la case.
+    Le bloc « spriteModel » porte le NOM DE LA TUILE : au démarrage, le jeu lit tous les blocs spriteModel des
+    scripts (après ScriptManager.Load : GameWindow.initShared, SpriteModelManager.init → SpriteModels.fromScriptManager)
+    et relie un bloc nommé <jeu de tuiles>_<numéro> à cette tuile ; puis IsoObject.render dessine ce modèle à la
+    place de l'image 2D (si le modèle manque : l'image du générateur rouge du jeu).
+    La cellule et la revue au sol réutilisent les maillages du jeu (pile, magazine) avec des textures du mod.
+*/
+module RayGenerator
+{
+    imports { Base }
+
+    model RayGeneratorWorld
+    {
+        mesh = RayGenerator/RayGenerator,
+        texture = RayGenerator/RayGenerator,
+        static = true,
+        undoCoreScale = true,
+    }
+
+    spriteModel appliances_misc_01_1
+    {
+        modelScript = RayGenerator.RayGeneratorWorld,
+        translate = 0.0 0.0 0.0,
+        rotate = 0.0 0.0 0.0,
+        scale = 1.0,
+    }
+
+    model RayCellGround
+    {
+        mesh = WorldItems/Battery,
+        texture = RayGenerator/RayCell,
+        scale = 0.8,
+    }
+
+    model RayGeneratorMagazineGround
+    {
+        mesh = WorldItems/Magazine,
+        texture = RayGenerator/RayGeneratorMagazine,
+        scale = 0.4,
+    }
+}

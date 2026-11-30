@@ -1,0 +1,20 @@
+/*
+    Ray Generator : le son de l'action « Insérer des cellules » (fichier .wav généré par make_assets.py).
+    Le générateur en marche garde les sons du groupe électrogène du jeu (Generator*) : le jeu choisit ces sons
+    par une propriété de la tuile (GeneratorSound), qui ne peut prendre qu'une valeur déjà connue des tuiles
+    (TilePropertyAliasMap) ; voir README, Limites connues.
+*/
+module Base
+{
+    sound RGEN_CellsIn
+    {
+        category = Object,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RGEN_CellsIn.wav,
+            distanceMax = 10,
+            volume = 0.6,
+        }
+    }
+}
