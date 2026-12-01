@@ -1,0 +1,70 @@
+/*
+    Ray Generator : les objets.
+
+    Le générateur à rayons est un vrai générateur du jeu : étiquette base:generator + tuile WorldObjectSprite.
+    Posé au sol, le jeu le change en générateur (IsoGenerator) ; ses réglages sont lus ici par le jeu, qui
+    retrouve l'objet par le nom de la tuile (IsoGenerator.getGeneratorItemType, 42.22.2) :
+      - SoundRadius 4 : les zombies l'entendent à 4 cases (2 dans une pièce : le jeu divise par 2) ;
+        les générateurs du jeu : 20 à 25.
+      - ConditionLowerChanceOneIn 120 : à chaque heure de marche, 1 chance sur 120 de perdre 1 ou 2 points
+        d'état (générateur rouge du jeu : 1 sur 30). Il s'use 4 fois moins vite : environ 5 mois et demi de jeu
+        en marche continue avant 50 % d'état (où il peut rater son démarrage), contre 6 semaines. Il reste à
+        réparer (Pièces électroniques), comme tout ce qui est fait de pièces de récupération.
+    Le nom ne contient pas « .Generator » : le jeu en ferait un générateur même sans étiquette.
+    Tuile : appliances_misc_01_1 (générateur rouge du jeu tourné vers le sud), que le jeu ne donne à aucun
+    générateur (voir RGEN_Core.lua). Son modèle 3D est dans RGEN_Models.txt.
+
+    La Cellule à rayons : 1 cellule = 1/20 du plein (option de partie). Elle se fabrique comme les cellules du
+    Retro Ray Gun (une demi-pile ou 2 % d'une batterie de voiture, et 2 Pièces électroniques, pour 4).
+    La revue apprend la recette du générateur (aussi apprise d'office au niveau 8 en Électricité).
+*/
+module RayGenerator
+{
+    imports { Base }
+
+    item RayGenerator
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 40.0,
+        Icon = RGEN_RayGenerator,
+        Tooltip = Tooltip_RGEN_RayGenerator,
+        ConditionMax = 100,
+        MetalValue = 450.0,
+        RequiresEquippedBothHands = true,
+        Tags = base:heavyitem;base:generator;base:hasmetal;base:ignorezombiedensity;base:showcondition,
+        WorldObjectSprite = appliances_misc_01_1,
+        ConditionLowerChanceOneIn = 120,
+        SoundRadius = 4,
+        SoundVolume = 1,
+    }
+
+    item RayCell
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = RGEN_RayCell,
+        Tooltip = Tooltip_RGEN_RayCell,
+        MetalValue = 2.0,
+        WorldStaticModel = RayGenerator.RayCellGround,
+        Tags = base:hasmetal,
+    }
+
+    /* OnCreate, comme les revues du jeu : « Relire » et pas d'ennui en moins à la relecture. */
+    item RayGeneratorMagazine
+    {
+        DisplayCategory = RecipeResource,
+        ItemType = base:literature,
+        Weight = 0.5,
+        Icon = RGEN_RayGeneratorMagazine,
+        Tooltip = Tooltip_RGEN_RayGeneratorMagazine,
+        BoredomChange = -20,
+        StressChange = -15,
+        LearnedRecipes = RGEN_AssembleRayGenerator,
+        StaticModel = Magazine,
+        WorldStaticModel = RayGenerator.RayGeneratorMagazineGround,
+        Tags = base:magazine,
+        OnCreate = ItemCodeOnCreate.onCreateRecipeMagazine,
+    }
+}
