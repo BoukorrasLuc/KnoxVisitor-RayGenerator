@@ -24,6 +24,7 @@ Première version : le générateur à rayons, copie humaine du Cœur du Visiteu
 - **Multijoueur** : les cellules sont retirées et la charge ajoutée par le serveur (complete de l'action) ; le
   serveur annule toute autre hausse de la charge.
 - Hors jeu : `dev/test_raygen.lua` (10 cas en solo, serveur et joueur, 31 mutations toutes attrapées).
+- **Série** : section « La série Knox Visitor » du README, la même dans les quatre mods (tableau original ↔ copie avec les dépôts, chaque mod marche seul, caisse K-7, cellules acceptées ou refusées par Ray Generator), et une ligne sur la série dans `workshop.txt`.
 
 ### Tests en jeu
 

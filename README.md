@@ -6,6 +6,9 @@ Un générateur fait maison, rouge et chrome, monté avec des pièces de récup�
 Il marche aux **cellules** au lieu de l'essence : **pas de fumées toxiques**, il peut tourner dans la maison, et les
 zombies l'entendent à peine. Il est meilleur qu'un générateur du jeu, mais pas infini.
 
+Dans l'histoire de la [série Knox Visitor](#la-série-knox-visitor), c'est la copie humaine du Cœur du Visiteur,
+trouvé sur le site du crash de Knox Visitor (mod facultatif).
+
 Version **0.1.0** · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
 Identifiants : Mod ID `RayGenerator` · Workshop ID pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
@@ -30,6 +33,42 @@ pas une capture du jeu.*
 
 *La version choisie par le joueur (page des choix, rendu du sud-ouest, avant la texture usée).*
 </details>
+
+## La série Knox Visitor
+
+Ray Generator fait partie d'une série de **quatre mods liés par la même histoire**, autour du mod **Knox Visitor**
+([fb1cc8d3/KnoxVisitor](https://github.com/fb1cc8d3/KnoxVisitor)) : les visiteurs sont arrivés avec
+trois objets, et les humains les ont copiés. **Ce mod est la copie humaine du Cœur du Visiteur** : un générateur fait
+maison, aux cellules, meilleur qu'un générateur du jeu mais pas infini. L'original, une source d'énergie sans fin, ne
+se trouve qu'au site du crash de Knox Visitor, un seul par monde.
+
+| Original du Visiteur (Knox Visitor) | Copie humaine | Mod de la copie (dépôt) | Comment on obtient la copie |
+|---|---|---|---|
+| **Rayon du Visiteur** | un pistolet à rayons rouge et chromé des années 50 | **Retro Ray Gun** ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
+| **Lame du Visiteur** | un sabre à lame de plasma | **Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
+| **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Ray Generator**, ce mod ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
+
+L'original et sa copie : l'original ne s'use pas, se recharge tout seul et ne se trouve qu'au site du crash ; la copie
+se trouve ou se fabrique, et demande des cellules.
+
+**Chaque mod marche seul** : Ray Generator n'a besoin d'aucun des trois autres, et rien n'y manque sans eux. En
+installer plusieurs ajoute des liens :
+- **la caisse « pièce à conviction K-7 »** du site du crash de Knox Visitor donne un Rayon et une Lame du Visiteur
+  **par compte** en multijoueur, directement dans l'inventaire (un de chaque par monde en solo), et **un seul Cœur
+  par monde** ; elle donne aussi des cellules pour les autres mods de la série installés : 3 à 5 cellules
+  d'énergie de Retro Ray Gun (`RetroRayGun.EnergyCell`), 1 à 2 cellules de Ray Saber (`PlasmaSaber.SaberCell` :
+  le mod a changé de nom, pas ses objets), 1 à 2 cellules à rayons de Ray Generator (`RayGenerator.RayCell`) ;
+- **ce générateur accepte les cellules d'énergie de Retro Ray Gun**, une cellule chacune (option de partie
+  `RayGunCells`, activée par défaut) ; il **refuse la cellule de Ray Saber**, qui se recharge sur le chargeur de batterie du jeu : ce générateur peut
+  alimenter le chargeur, et l'accepter en ferait un générateur sans fin ;
+- **les papiers de l'histoire**, dans Knox Visitor, expliquent d'où viennent les copies : la revue de 1954 qui
+  apprend à monter un pistolet à rayons, le jouet rouge « de l'armée » laissé chez un prêteur sur gages, les
+  projecteurs XM-58 de l'armée, « copies de l'objet 57-E ».
+
+⏳ Ces liens sont écrits dans Knox Visitor 0.1.0 et dans ce mod, mais pas encore essayés en jeu.
+
+Le crash de la soucoupe était d'abord dans Retro Ray Gun 0.3.0 ; depuis Retro Ray Gun 0.4.0, il est dans Knox
+Visitor, et Retro Ray Gun garde seulement le pistolet rouge.
 
 ## Installer
 
