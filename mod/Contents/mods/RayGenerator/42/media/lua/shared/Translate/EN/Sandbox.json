@@ -1,5 +1,5 @@
 {
-    "Sandbox_RayGenerator": "Ray Generator",
+    "Sandbox_RayGenerator": "Knox Ray Generator",
     "Sandbox_RayGenerator_CellsPerTank": "Cells for a full charge",
     "Sandbox_RayGenerator_CellsPerTank_tooltip": "How many cells fill the Ray Generator. The game's tank does not change: one cell is a share of a full tank (20: one cell = 5%%). A full charge lasts as long as a full tank of gas in a regular generator.",
     "Sandbox_RayGenerator_NoFumes": "No toxic fumes",

@@ -1,6 +1,6 @@
 version=1
-title=Ray Generator
-description=[h1]Ray Generator[/h1]
+title=Knox Ray Generator
+description=[h1]Knox Ray Generator[/h1]
 description=A home-built 1950s-style generator for Build 42, red and chrome, made from salvaged parts. It runs on cells instead of gas: no toxic fumes, so it can run inside your house, and almost no noise for zombies.
 description=
 description=[h2]Features[/h2]
@@ -22,7 +22,7 @@ description=[b]Find[/b] the magazine and a few cells, rarely: electronics stores
 description=
 description=[h2]The Knox Visitor series[/h2]
 description=This generator goes with the mod Knox Visitor (optional): in the story, it is the human copy of the Visitor's Core, the alien power source of the crash site. With Retro Ray Gun active, its Energy Cells also work (one cell each). Ray Saber cells do not: they recharge on the battery charger, which this generator can power. Ray Generator works on its own.
-description=It is one of four linked mods: Knox Visitor (the alien Ray, Blade and Core), Retro Ray Gun, Ray Saber and Ray Generator. Each works alone; together, the crash site's K-7 crate also holds 1 to 2 Ray Cells.
+description=It is one of four linked mods: Knox Visitor (the alien Ray, Blade and Core), Knox Retro Ray Gun, Knox Ray Saber and Knox Ray Generator. Each works alone; together, the crash site's K-7 crate also holds 1 to 2 Ray Cells.
 description=
 description=[h2]Compatibility[/h2]
 description=Build 42.22 and later. Made for multiplayer (the server decides), not tested in multiplayer yet. Players hear the regular generator sound when it runs.

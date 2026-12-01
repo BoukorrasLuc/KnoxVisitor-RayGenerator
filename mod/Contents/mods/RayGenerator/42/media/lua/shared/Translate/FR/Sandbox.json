@@ -1,5 +1,5 @@
 {
-    "Sandbox_RayGenerator": "Ray Generator",
+    "Sandbox_RayGenerator": "Knox Ray Generator",
     "Sandbox_RayGenerator_CellsPerTank": "Cellules pour un plein",
     "Sandbox_RayGenerator_CellsPerTank_tooltip": "Nombre de cellules qui remplissent le générateur à rayons. Le réservoir du jeu ne change pas : une cellule vaut une part du plein (20 : une cellule = 5 %%). Un plein dure aussi longtemps que le plein d'essence d'un générateur du jeu.",
     "Sandbox_RayGenerator_NoFumes": "Pas de fumées toxiques",

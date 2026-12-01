@@ -2,6 +2,17 @@
 
 Légende des tests en jeu : ✅ vu en jeu · ❌ problème vu en jeu · ⏳ pas encore testé.
 
+## 0.1.1 — 01/12/2026
+
+**Nom du mod : « Knox Ray Generator ».** Demande du joueur : les mods de la série Knox Visitor portent « Knox » devant
+leur nom dans la liste des mods du jeu. Changent : `mod.info` (`name`), la page d'options de la partie
+(`Sandbox_RayGenerator`, FR et EN), le titre et la liste des mods liés de `workshop.txt`, le README. Ne changent pas :
+le Mod ID `RayGenerator`, les objets et leurs noms.
+
+- ✅ 0.1.0 : se charge sans erreur (01/12/2026, solo, `-debug`, avec les autres mods de la série ; `console.txt`).
+- ⏳ 0.1.1 : le nom « Knox Ray Generator » dans la liste des mods et sur la page d'options.
+- Bancs : `lua dev/test_raygen.lua` 10 cas ✅ ; `check_readme` 0 erreur ✅.
+
 ## 0.1.0 — 30/11/2026
 
 Première version : le générateur à rayons, copie humaine du Cœur du Visiteur (mod Knox Visitor).

@@ -1,4 +1,4 @@
-# Ray Generator — mod Project Zomboid (Build 42)
+# Knox Ray Generator — mod Project Zomboid (Build 42)
 
 <img src="docs/images/affiche.png" width="320" alt="Ray Generator">
 
@@ -9,8 +9,8 @@ zombies l'entendent à peine. Il est meilleur qu'un générateur du jeu, mais pa
 Dans l'histoire de la [série Knox Visitor](#la-série-knox-visitor), c'est la copie humaine du Cœur du Visiteur,
 trouvé sur le site du crash de Knox Visitor (mod facultatif).
 
-Version **0.1.0** · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
-Identifiants : Mod ID `RayGenerator` · Workshop ID pas encore publié.
+Version **0.1.1** · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
+Identifiants : Mod ID `RayGenerator` (nom dans la liste des mods : « Knox Ray Generator ») · Workshop ID pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Aperçu
@@ -44,9 +44,11 @@ se trouve qu'au site du crash de Knox Visitor, un seul par monde.
 
 | Original du Visiteur (Knox Visitor) | Copie humaine | Mod de la copie (dépôt) | Comment on obtient la copie |
 |---|---|---|---|
-| **Rayon du Visiteur** | un pistolet à rayons rouge et chromé des années 50 | **Retro Ray Gun** ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
-| **Lame du Visiteur** | un sabre à lame d'énergie | **Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
-| **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Ray Generator**, ce mod ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
+| **Rayon du Visiteur** | un pistolet à rayons rouge et chromé des années 50 | **Knox Retro Ray Gun** ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
+| **Lame du Visiteur** | un sabre à lame d'énergie | **Knox Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
+| **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Knox Ray Generator**, ce mod ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
+
+Dans la liste des mods du jeu, les trois copies s'appellent « Knox Retro Ray Gun », « Knox Ray Saber » et « Knox Ray Generator » (depuis le 01/12/2026, pour coller à la série). Leurs Mod ID ne changent pas.
 
 L'original et sa copie : l'original ne s'use pas, se recharge tout seul et ne se trouve qu'au site du crash ; la copie
 se trouve ou se fabrique, et demande des cellules.
@@ -133,7 +135,7 @@ plusieurs fois par meuble. L'option de partie « Multiplicateur de butin du gén
 
 « Ajouter du carburant » n'existe pas pour ce générateur : il refuse l'essence.
 
-### Options de partie (page « Ray Generator »)
+### Options de partie (page « Knox Ray Generator »)
 
 | Option | Défaut | Plage | Effet |
 |---|---|---|---|
