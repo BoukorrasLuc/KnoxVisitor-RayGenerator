@@ -1,15 +1,15 @@
 # Knox Ray Generator — mod Project Zomboid (Build 42)
 
-<img src="docs/images/affiche.png" width="320" alt="Ray Generator">
+<img src="docs/images/affiche.png" width="320" alt="Knox Ray Generator">
 
 Un générateur fait maison, rouge et chrome, monté avec des pièces de récupération dans le style des années 50.
 Il marche aux **cellules** au lieu de l'essence : **pas de fumées toxiques**, il peut tourner dans la maison, et les
 zombies l'entendent à peine. Il est meilleur qu'un générateur du jeu, mais pas infini.
 
-Dans l'histoire de la [série Knox Visitor](#la-série-knox-visitor), c'est la copie humaine du Cœur du Visiteur,
-trouvé sur le site du crash de Knox Visitor (mod facultatif).
+Dans l'histoire de la [série Knox Visitor](#la-série-knox-visitor), c'est le générateur des bricoleurs, d'après une revue
+des années 50 ; le vrai, le Cœur du Visiteur, est au site du crash de Knox Visitor (mod facultatif).
 
-Version **0.1.1** · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
+Version **0.1.2** · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
 Identifiants : Mod ID `RayGenerator` (nom dans la liste des mods : « Knox Ray Generator ») · Workshop ID pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -36,36 +36,40 @@ pas une capture du jeu.*
 
 ## La série Knox Visitor
 
-Ray Generator fait partie d'une série de **quatre mods liés par la même histoire**, autour du mod **Knox Visitor**
-([fb1cc8d3/KnoxVisitor](https://github.com/fb1cc8d3/KnoxVisitor)) : les visiteurs sont arrivés avec
-trois objets, et les humains les ont copiés. **Ce mod est la copie humaine du Cœur du Visiteur** : un générateur fait
-maison, aux cellules, meilleur qu'un générateur du jeu mais pas infini. L'original, une source d'énergie sans fin, ne
-se trouve qu'au site du crash de Knox Visitor, un seul par monde.
+Dans les années 50, les revues pulp et la télé pour enfants promettaient des pistolets à rayons, des sabres à rayons et l'énergie sans fin. Des bricoleurs en ont monté des copies qui marchent à moitié. Le 4 juillet 1993 au soir, quelque chose est tombé dans le comté de Knox avec les vrais. La série compte **cinq mods** ; chacun marche seul.
 
-| Original du Visiteur (Knox Visitor) | Copie humaine | Mod de la copie (dépôt) | Comment on obtient la copie |
-|---|---|---|---|
-| **Rayon du Visiteur** | un pistolet à rayons rouge et chromé des années 50 | **Knox Retro Ray Gun** ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
-| **Lame du Visiteur** | un sabre à lame d'énergie | **Knox Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
-| **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Knox Ray Generator**, ce mod ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
+Les vrais objets, faits par les visiteurs, sont dans le mod **Knox Visitor** ([fb1cc8d3/KnoxVisitor](https://github.com/fb1cc8d3/KnoxVisitor)), au site du crash : ils ne s'usent pas et se rechargent seuls. Les copies humaines n'ont pas été faites d'après eux : des bricoleurs les ont montées d'après les mêmes promesses des années 50, bien avant le 4 juillet 1993. Elles demandent des cellules et s'usent.
+
+| La promesse des années 50 | Le vrai objet, fait par les visiteurs (Knox Visitor) | La version humaine | Mod (dépôt) | Comment l'obtenir |
+|---|---|---|---|---|
+| le pistolet à rayons (revue pulp de 1954, télé pour enfants) | **Rayon du Visiteur** | **Pistolet à rayons rétro**, à l'émail rouge passé | **Knox Retro Ray Gun** ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
+| le sabre à rayons (couvertures pulp) | **Lame du Visiteur** | **Sabre à rayons**, à lame blanc chaud | **Knox Ray Saber** ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
+| l'énergie sans fin (revue de bricolage) | **Cœur du Visiteur**, un seul par monde | **Générateur à rayons**, rouge et chrome | **Knox Ray Generator** ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare, ou d'office à Électricité 8) ; marche avec des cellules à rayons |
+| — | — | **Parachute** | **Knox Parachute** ([fb1cc8d3/KnoxParachute](https://github.com/fb1cc8d3/KnoxParachute)) | à coudre, ou à trouver dans les surplus de l'armée |
+
+**Ce mod fait le générateur des bricoleurs** : le Générateur à rayons, monté d'après une revue de bricolage des
+années 50 qui promettait « l'énergie sans fin dans chaque foyer ». Il n'est pas sans fin : il marche aux cellules,
+mieux qu'un générateur du jeu. Le vrai, le Cœur du Visiteur, est une source d'énergie sans fin ; il ne se trouve
+qu'au site du crash de Knox Visitor, un seul par monde.
 
 Dans la liste des mods du jeu, les trois copies s'appellent « Knox Retro Ray Gun », « Knox Ray Saber » et « Knox Ray Generator » (depuis le 01/12/2026, pour coller à la série). Leurs Mod ID ne changent pas.
 
-L'original et sa copie : l'original ne s'use pas, se recharge tout seul et ne se trouve qu'au site du crash ; la copie
-se trouve ou se fabrique, et demande des cellules.
-
-**Chaque mod marche seul** : Ray Generator n'a besoin d'aucun des trois autres, et rien n'y manque sans eux. En
-installer plusieurs ajoute des liens :
+**Chaque mod marche seul** : Knox Ray Generator n'a besoin d'aucun des quatre autres, et rien n'y manque sans eux.
+En installer plusieurs ajoute des liens :
 - **la caisse « pièce à conviction K-7 »** du site du crash de Knox Visitor donne un Rayon et une Lame du Visiteur
   **par compte** en multijoueur, directement dans l'inventaire (un de chaque par monde en solo), et **un seul Cœur
   par monde** ; elle donne aussi des cellules pour les autres mods de la série installés : 3 à 5 cellules
-  d'énergie de Retro Ray Gun (`RetroRayGun.EnergyCell`), 1 à 2 cellules de Ray Saber (`PlasmaSaber.SaberCell` :
-  le mod a changé de nom, pas ses objets), 1 à 2 cellules à rayons de Ray Generator (`RayGenerator.RayCell`) ;
-- **ce générateur accepte les cellules d'énergie de Retro Ray Gun**, une cellule chacune (option de partie
-  `RayGunCells`, activée par défaut) ; il **refuse la cellule de Ray Saber**, qui se recharge sur le chargeur de batterie du jeu : ce générateur peut
-  alimenter le chargeur, et l'accepter en ferait un générateur sans fin ;
+  d'énergie de Knox Retro Ray Gun (`RetroRayGun.EnergyCell`), 1 à 2 cellules de Knox Ray Saber (`PlasmaSaber.SaberCell` :
+  le mod a changé de nom, pas ses objets), 1 à 2 cellules à rayons de Knox Ray Generator (`RayGenerator.RayCell`) ;
+- **Knox Ray Generator accepte les cellules d'énergie de Knox Retro Ray Gun**, une cellule chacune (option
+  `RayGunCells` de Knox Ray Generator, activée par défaut) ; il **refuse la cellule de Knox Ray Saber**, qui se
+  recharge sur le chargeur de batterie du jeu : ce générateur peut alimenter le chargeur, et l'accepter en ferait
+  un générateur sans fin ;
 - **les papiers de l'histoire**, dans Knox Visitor, expliquent d'où viennent les copies : la revue de 1954 qui
   apprend à monter un pistolet à rayons, le jouet rouge « de l'armée » laissé chez un prêteur sur gages, les
   projecteurs XM-58 de l'armée, « copies de l'objet 57-E ».
+
+Knox Parachute n'a pas encore de lien en jeu avec les autres mods.
 
 ⏳ Ces liens sont écrits dans Knox Visitor 0.1.0 et dans ce mod, mais pas encore essayés en jeu.
 
@@ -76,9 +80,9 @@ Visitor, et Retro Ray Gun garde seulement le pistolet rouge.
 
 1. Copier le dossier `mod/` dans `~/Zomboid/Workshop/RayGenerator` (ou un lien symbolique vers lui). Pas encore
    sur le Workshop.
-2. Menu principal > Mods : cocher **Ray Generator**. Pour une partie existante : Charger > choisir la partie >
+2. Menu principal > Mods : cocher **Knox Ray Generator**. Pour une partie existante : Charger > choisir la partie >
    « Choisir les mods ».
-3. Dépendances : aucune. Va bien avec **Knox Visitor** (le Cœur du Visiteur, l'original) et **Retro Ray Gun** (ses
+3. Dépendances : aucune. Va bien avec **Knox Visitor** (le Cœur du Visiteur, le vrai) et **Knox Retro Ray Gun** (ses
    cellules marchent aussi), sans les demander.
 
 ## Où le trouver
@@ -118,7 +122,7 @@ plusieurs fois par meuble. L'option de partie « Multiplicateur de butin du gén
 - La recette du générateur s'apprend en lisant la revue, ou d'office au niveau 8 en Électricité.
 - Le générateur du jeu pèse 40 kg : on le tient **à deux mains** pendant la recette.
 - Un plein coûte 2,5 piles (ou 10 % d'une batterie de voiture) et 10 Pièces électroniques.
-- Les cellules coûtent comme celles du Retro Ray Gun.
+- Les cellules coûtent comme celles du Knox Retro Ray Gun.
 
 ## Dans le jeu
 
@@ -141,7 +145,7 @@ plusieurs fois par meuble. L'option de partie « Multiplicateur de butin du gén
 |---|---|---|---|
 | Cellules pour un plein (`CellsPerTank`) | 20 | 5 à 100 | une cellule vaut 1/N du plein ; un plein dure comme un plein d'essence |
 | Pas de fumées toxiques (`NoFumes`) | oui | oui / non | non : il fume comme un générateur du jeu |
-| Accepter les cellules du Retro Ray Gun (`RayGunCells`) | oui | oui / non | sans le mod Retro Ray Gun, ne change rien |
+| Accepter les cellules du Knox Retro Ray Gun (`RayGunCells`) | oui | oui / non | sans le mod Knox Retro Ray Gun, ne change rien |
 | Multiplicateur de butin du générateur à rayons (`LootMultiplier`) | 1 | 0 à 5 | revue et cellules ; tirages futurs seulement |
 
 ## Comment ça marche
@@ -190,7 +194,7 @@ remplacée par des cellules, et dont le serveur efface les fumées.
   `ISGeneratorInfoWindow.getRichText`, `ISGeneratorInfoWindow.setObject`.
 - **Mods en conflit connus** : aucun. Un mod qui utiliserait la tuile `appliances_misc_01_1` pour son propre
   générateur entrerait en conflit.
-- **Ray Saber** : ses cellules ne vont pas dans ce générateur (elles se rechargent sur le chargeur du jeu, qu'il
+- **Knox Ray Saber** : ses cellules ne vont pas dans ce générateur (elles se rechargent sur le chargeur du jeu, qu'il
   peut alimenter : ce serait un générateur sans fin). Le générateur peut alimenter ce chargeur.
 
 ## Multijoueur
@@ -314,6 +318,10 @@ sol réutilisent les maillages du jeu `WorldItems/Battery` et `WorldItems/Magazi
 - `docs/plan_0.1.md` : choix de la 0.1.0.
 - Recherche moteur sur les générateurs (`E_energie.md`, série Knox Visitor) et repère des modèles de la soucoupe
   (`docs/soucoupe.md`, dépôt KnoxVisitor, branche `v0.1/soucoupe`).
+- **Histoire de la série** (01/12/2026) : la bible de l'histoire de la série Knox Visitor et sa relecture, faites
+  par des agents et validées par le joueur (hors dépôt). Elles fixent la règle des textes : une seule promesse des
+  années 50 et deux constructeurs (les bricoleurs et les visiteurs), rien de repris d'un film, d'une série, d'un
+  livre ou d'un jeu. Les textes de la 0.1.2 en viennent.
 
 ### Tests en jeu
 

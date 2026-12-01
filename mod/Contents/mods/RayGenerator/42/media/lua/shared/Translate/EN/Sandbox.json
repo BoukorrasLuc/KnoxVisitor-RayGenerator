@@ -4,8 +4,8 @@
     "Sandbox_RayGenerator_CellsPerTank_tooltip": "How many cells fill the Ray Generator. The game's tank does not change: one cell is a share of a full tank (20: one cell = 5%%). A full charge lasts as long as a full tank of gas in a regular generator.",
     "Sandbox_RayGenerator_NoFumes": "No toxic fumes",
     "Sandbox_RayGenerator_NoFumes_tooltip": "The Ray Generator does not fill the building with toxic fumes: it can run indoors. A gas generator running in the same building still makes fumes. Off: it makes fumes like a regular generator.",
-    "Sandbox_RayGenerator_RayGunCells": "Accept Retro Ray Gun cells",
-    "Sandbox_RayGenerator_RayGunCells_tooltip": "If the Retro Ray Gun mod is active, its Energy Cells also work in the Ray Generator (one cell each). Without that mod this option does nothing.",
+    "Sandbox_RayGenerator_RayGunCells": "Accept Knox Retro Ray Gun cells",
+    "Sandbox_RayGenerator_RayGunCells_tooltip": "If the Knox Retro Ray Gun mod is active, its Energy Cells also work in the Ray Generator (one cell each). Without that mod this option does nothing.",
     "Sandbox_RayGenerator_LootMultiplier": "Ray Generator loot multiplier",
     "Sandbox_RayGenerator_LootMultiplier_tooltip": "Multiplies how often the magazine and the Ray Cells appear in loot. 0 = never, 1 = normal. The generator itself is never found: you build it."
 }

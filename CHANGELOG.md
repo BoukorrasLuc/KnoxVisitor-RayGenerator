@@ -2,6 +2,41 @@
 
 Légende des tests en jeu : ✅ vu en jeu · ❌ problème vu en jeu · ⏳ pas encore testé.
 
+## 0.1.2 — 01/12/2026
+
+**Textes de l'histoire de la série.** Le 01/12/2026, le joueur a validé l'histoire de la série Knox Visitor (relecture
+de la bible, décisions 1A 2A 3A 4C 5A) : une seule promesse des années 50 et deux constructeurs. Des bricoleurs ont
+monté, d'après les revues, des copies qui marchent à moitié ; les visiteurs ont fait les vrais objets. Le générateur
+n'est donc plus « copié sur une source d'énergie qui n'est pas de ce monde » : une revue des années 50 ne pouvait pas
+copier un objet tombé en 1993. Seuls des textes changent ; le code, les objets, leurs noms, les clés de traduction et
+le butin ne changent pas.
+
+- **Infobulle du générateur** (`Tooltip_RGEN_RayGenerator`) : « Un générateur fait maison, rouge et chrome, d'après
+  une revue des années 50 qui promettait « l'énergie sans fin dans chaque foyer ». Il n'est pas sans fin : il marche
+  aux cellules (20 pour un plein), sans fumées, presque sans bruit. Se pose et se branche comme un générateur du
+  jeu. » (EN : …from a 1950s magazine that promised "endless power in every home". It is not endless: …).
+- **Description dans la liste des mods** (`mod.info`) : « A home-built generator from the plans of a 1950s magazine.
+  It runs on cells, gives off no fumes and is quiet. Goes with Knox Visitor (optional). » Avant : « …copied from an
+  alien power source ».
+- **Option `RayGunCells`** (`Sandbox_RayGenerator_RayGunCells` et son infobulle, FR et EN) : le mod s'appelle
+  « Knox Retro Ray Gun ».
+- **Section « La série Knox Visitor »** du README et de `workshop.txt`, la même mot pour mot dans les quatre mods
+  (Knox Retro Ray Gun, Knox Ray Saber, Knox Ray Generator, Knox Parachute) : la phrase de la série (« Dans les
+  années 50, les revues pulp et la télé pour enfants promettaient… », **cinq mods**), un paragraphe sur les vrais
+  objets, et un tableau promesse / vrai objet / version humaine / mod / comment l'obtenir, avec la ligne de Knox
+  Parachute. Ensuite, un paragraphe propre à ce mod. Noms longs « Knox … » dans `workshop.txt`.
+- README : introduction, ligne de version, nom à cocher (« Knox Ray Generator »), noms longs des autres mods (option
+  `RayGunCells`, compatibilité), source « Histoire de la série ».
+- Pas encore : la signature « Docteur Mardi » sur la revue du générateur, renvoyée à la V3 de l'histoire.
+
+Tests :
+- ✅ 0.1.0 : se charge sans erreur (01/12/2026, solo, `-debug`, avec les autres mods de la série ; `console.txt`).
+- ⏳ 0.1.1 et 0.1.2 : pas encore chargées en jeu.
+- ⏳ en jeu : la nouvelle infobulle du générateur, le nom de l'option « Accepter les cellules du Knox Retro Ray Gun »,
+  la description dans la liste des mods.
+- Bancs : `lua dev/test_raygen.lua` 10 cas ✅, `--mutations` 31 attrapées ✅ ; `kahlua_limits.py` 0 fonction
+  au-dessus de 200 locales ✅ ; `check_readme` 0 erreur ✅ ; JSON lus, mêmes clés en FR et en EN ✅.
+
 ## 0.1.1 — 01/12/2026
 
 **Nom du mod : « Knox Ray Generator ».** Demande du joueur : les mods de la série Knox Visitor portent « Knox » devant

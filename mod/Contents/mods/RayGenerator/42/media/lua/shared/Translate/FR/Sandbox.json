@@ -4,8 +4,8 @@
     "Sandbox_RayGenerator_CellsPerTank_tooltip": "Nombre de cellules qui remplissent le générateur à rayons. Le réservoir du jeu ne change pas : une cellule vaut une part du plein (20 : une cellule = 5 %%). Un plein dure aussi longtemps que le plein d'essence d'un générateur du jeu.",
     "Sandbox_RayGenerator_NoFumes": "Pas de fumées toxiques",
     "Sandbox_RayGenerator_NoFumes_tooltip": "Le générateur à rayons ne remplit pas le bâtiment de fumées toxiques : il peut tourner dans la maison. Un générateur à essence allumé dans le même bâtiment fait toujours ses fumées. Désactivé : il fume comme un générateur du jeu.",
-    "Sandbox_RayGenerator_RayGunCells": "Accepter les cellules du Retro Ray Gun",
-    "Sandbox_RayGenerator_RayGunCells_tooltip": "Si le mod Retro Ray Gun est actif, ses Cellules d'énergie marchent aussi dans le générateur à rayons (une cellule chacune). Sans ce mod, cette option ne change rien.",
+    "Sandbox_RayGenerator_RayGunCells": "Accepter les cellules du Knox Retro Ray Gun",
+    "Sandbox_RayGenerator_RayGunCells_tooltip": "Si le mod Knox Retro Ray Gun est actif, ses Cellules d'énergie marchent aussi dans le générateur à rayons (une cellule chacune). Sans ce mod, cette option ne change rien.",
     "Sandbox_RayGenerator_LootMultiplier": "Multiplicateur de butin du générateur à rayons",
     "Sandbox_RayGenerator_LootMultiplier_tooltip": "Multiplie la fréquence de la revue et des cellules à rayons dans le butin. 0 = jamais, 1 = normal. Le générateur lui-même ne se trouve pas : il se fabrique."
 }

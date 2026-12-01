@@ -1,5 +1,5 @@
 {
-    "Tooltip_RGEN_RayGenerator": "Un générateur fait maison, rouge et chrome, copié sur une source d'énergie qui n'est pas de ce monde. Il marche aux cellules (20 pour un plein), sans fumées, presque sans bruit. Se pose et se branche comme un générateur du jeu.",
+    "Tooltip_RGEN_RayGenerator": "Un générateur fait maison, rouge et chrome, d'après une revue des années 50 qui promettait « l'énergie sans fin dans chaque foyer ». Il n'est pas sans fin : il marche aux cellules (20 pour un plein), sans fumées, presque sans bruit. Se pose et se branche comme un générateur du jeu.",
     "Tooltip_RGEN_RayCell": "Une cellule pour le générateur à rayons : 1/20 du plein.",
     "Tooltip_RGEN_RayGeneratorMagazine": "Une revue de bricolage des années 50 : les plans d'un générateur qui marche aux cellules.",
     "Tooltip_RGEN_Full": "Le générateur est plein.",
