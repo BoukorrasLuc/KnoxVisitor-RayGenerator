@@ -9,7 +9,7 @@ zombies l'entendent à peine. Il est meilleur qu'un générateur du jeu, mais pa
 Dans l'histoire de la [série Knox Visitor](#la-série-knox-visitor), c'est le générateur des bricoleurs, d'après une revue
 des années 50 ; le vrai, le Cœur du Visiteur, est au site du crash de Knox Visitor (mod facultatif).
 
-Version **0.1.2** · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
+Version **0.2.0** · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
 Identifiants : Mod ID `RayGenerator` (nom dans la liste des mods : « Knox Ray Generator ») · Workshop ID pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -88,6 +88,7 @@ Visitor, et Retro Ray Gun garde seulement le pistolet rouge.
 ## Où le trouver
 
 Le générateur lui-même ne se trouve jamais : **on le fabrique**. La revue et quelques cellules se trouvent, rarement.
+Depuis la 0.2.0, l'usine de radios de Louisville garde aussi des **cartons de 12 cellules** (la « commande 58-K »).
 
 ### Sur la carte
 
@@ -111,6 +112,21 @@ Chances de `loot_chance.py` (préréglage Apocalypse, rareté par défaut) : cha
 plusieurs fois par meuble. L'option de partie « Multiplicateur de butin du générateur à rayons » les multiplie
 (0 = jamais).
 
+### Le carton de la commande 58-K (0.2.0)
+
+<img src="docs/images/usine_radios_plan.png" width="480" alt="Plan de Louisville : l'usine de radios, sur la Dixie Highway, à 12552, 3700">
+<img src="docs/images/usine_radios.png" width="480" alt="Carte du comté : l'usine de radios de Louisville et deux autres pièces d'expédition de radios, à West Point et à l'est de Louisville">
+
+*L'usine de radios de Louisville, la seule de la carte (point rouge), et les deux autres pièces d'expédition de
+radios (points bleus). Cartes tirées des fichiers de carte du jeu.*
+
+| Objet | Où chercher | Villes | Chance |
+|---|---|---|---|
+| Carton de cellules à rayons (`RayGenerator.RayCellBox`) : 12 cellules, tampon « Commande permanente 58-K » | tous les meubles de l'atelier, du stockage et de l'expédition de l'usine de radios (`RadioFactoryComponents`, 4 tirages par meuble) | Louisville (12552, 3700, Dixie Highway) ; pièces d'expédition de radios à West Point (12021, 7134) et à l'est de Louisville (15595, 2786) | ≈ 9,3 % par meuble |
+
+Un double-clic sur le carton le déballe en 12 cellules (comme les boîtes de 12 du jeu). Le carton a l'aspect du colis
+générique du jeu, comme sa boîte de piles.
+
 ### Le fabriquer
 
 | Recette | Compétence | Outils | Ingrédients (où les trouver) |
@@ -118,6 +134,7 @@ plusieurs fois par meuble. L'option de partie « Multiplicateur de butin du gén
 | **Assembler un générateur à rayons** (`RGEN_AssembleRayGenerator`) | Électricité 5 | tournevis, clé (gardés) | 1 générateur du jeu en état de marche (n'importe lequel ; le nouveau garde son état), 1 batterie de voiture (chargée ou pas), 2 Amplificateurs, 4 Fils électriques, 15 Pièces électroniques, 1 Ampoule verte |
 | **Fabriquer des cellules à rayons** (`RGEN_MakeRayCells`) | Électricité 2 | tournevis | la moitié de la charge d'une Pile, 2 Pièces électroniques → 4 cellules |
 | **Fabriquer des cellules à rayons (batterie de voiture)** (`RGEN_MakeRayCellsCarBattery`) | Électricité 3 | tournevis | 2 % de la charge d'une batterie de voiture, 2 Pièces électroniques → 4 cellules |
+| **Déballer les cellules à rayons** (`RGEN_UnpackRayCellBox`, 0.2.0) | aucune | aucun | 1 carton de cellules à rayons → 12 cellules ; aussi par double-clic, possible dans le noir |
 
 - La recette du générateur s'apprend en lisant la revue, ou d'office au niveau 8 en Électricité.
 - Le générateur du jeu pèse 40 kg : on le tient **à deux mains** pendant la recette.
@@ -280,6 +297,8 @@ sol réutilisent les maillages du jeu `WorldItems/Battery` et `WorldItems/Magazi
 | Objet générateur → `IsoGenerator` au sol | `IsoGridSquare.AddWorldInventoryItem`, `IsoGenerator.<init>`, `setInfoFromItem` |
 | Type d'objet retrouvé par la tuile ; bruit, usure | `IsoGenerator.getGeneratorSpriteToType`, `getGeneratorItemType`, `update` |
 | Générateurs de la carte → tuile `_0` | `media/lua/server/Map/MapObjects/MOGenerator.lua` |
+| Carton de 12 (0.2.0) : colis générique, double-clic, déballage | `Base.BatteryBox` (`media/scripts/generated/items/normal.txt` : `Icon = Parcel_Small_Food`, `WorldStaticModel = Parcel_Food_Small`, `DoubleClickRecipe`) ; `UnpackBox12` et `UnpackBoxOfAdhesiveBandages` (`media/scripts/generated/recipes/recipes_packing.txt` : `UnPackBox_Small`, 50, `CanBeDoneInDark`) |
+| L'usine de radios et ses pièces (0.2.0) | `RadioFactoryComponents` (`media/lua/server/Items/ProceduralDistributions.lua`, 4 tirages) tirée par `radiofactory`, `radiostorage` et `radioshipping` (`Distributions.lua`) ; pièces de la carte lues par `pz_where.py` : 1 usine (Louisville), 3 pièces d'expédition |
 | Réservoir 10, `setFuel` borné et envoyé | `IsoGenerator.getMaxFuel`, `setFuel`, `syncIsoObjectReceive` |
 | Fumées toxiques | `IsoGenerator.setActivated`, `update`, `IsoGameCharacter.updateInternal` |
 | Lien tuile → modèle 3D | `GameWindow.initShared`, `SpriteModelManager.init`, `SpriteModels.fromScriptManager`, `BaseScriptObject.getScriptObjectName`, `SpriteModelsFile$Tileset.initSprites` |
@@ -322,10 +341,14 @@ sol réutilisent les maillages du jeu `WorldItems/Battery` et `WorldItems/Magazi
   par des agents et validées par le joueur (hors dépôt). Elles fixent la règle des textes : une seule promesse des
   années 50 et deux constructeurs (les bricoleurs et les visiteurs), rien de repris d'un film, d'une série, d'un
   livre ou d'un jeu. Les textes de la 0.1.2 en viennent.
+- **La commande 58-K** (0.2.0) : étape 7 de la feuille de route de cette histoire : « une caisse de cellules à
+  l'usine de radios de Louisville, le seul bâtiment de ce type sur la carte » ; dans la série, c'est la commande
+  permanente de cellules de l'armée. Le carton se comprend seul : il ne nomme aucun autre mod.
 
 ### Tests en jeu
 
-Rien encore : voir [CHANGELOG.md](CHANGELOG.md). Fichier à lire après un test : `~/Zomboid/console.txt`.
+Rien encore : voir [CHANGELOG.md](CHANGELOG.md) (0.2.0 : le carton 58-K à l'usine de radios ⏳). Fichier à lire
+après un test : `~/Zomboid/console.txt`.
 
 ### Droits
 

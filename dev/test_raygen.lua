@@ -187,7 +187,7 @@ local function newMachine(mode)   -- mode : "solo" | "server" | "client"
     -- butin
     G.ProceduralDistributions = { list = {} }
     for _, n in ipairs({ "CrateGenerator", "ElectricianTools", "ToolStoreBooks", "MagazineRackMixed",
-                         "ArmyStorageElectronics" }) do
+                         "ArmyStorageElectronics", "RadioFactoryComponents" }) do
         G.ProceduralDistributions.list[n] = { items = { "Base.Vanilla", 5 } }
     end
     G.parses = 0
@@ -564,6 +564,11 @@ case("butin : listes, multiplicateur", function()
     local found = {}
     for i = 1, #l - 1, 2 do found[l[i]] = l[i + 1] end
     check(found["RayGenerator.RayGeneratorMagazine"] == 1 and found["RayGenerator.RayCell"] == 4, "revue 1, cellules 4")
+    -- 0.2.0 : le carton de la commande 58-K, seulement à l'usine de radios (et ses pièces d'expédition)
+    local rf = G.ProceduralDistributions.list.RadioFactoryComponents.items
+    local rfound = {}
+    for i = 1, #rf - 1, 2 do rfound[rf[i]] = rf[i + 1] end
+    check(rfound["RayGenerator.RayCellBox"] == 3 and found["RayGenerator.RayCellBox"] == nil, "carton 58-K : usine de radios (3), pas ailleurs")
     G.SandboxVars.RayGenerator.LootMultiplier = 0
     G.fire("OnInitGlobalModData")
     local any = false
@@ -623,9 +628,28 @@ case("fichiers : Lua (Kahlua), traductions, scripts", function()
     -- scripts
     local scripts = ""
     for _, f in ipairs(listFiles(MEDIA .. "scripts", ".txt")) do scripts = scripts .. readFile(f) end
+    -- 0.2.0 : le carton de cellules prend le colis générique du jeu (comme Base.BatteryBox) : une icône et un modèle
+    -- du jeu, à prouver par les scripts du jeu (les images sont dans ses .pack)
+    local VANILLA_LOOK = { Parcel_Small_Food = "Icon = Parcel_Small_Food,", ["Base.Parcel_Food_Small"] = "WorldStaticModel = Parcel_Food_Small," }
+    local gameItems = io.open(os.getenv("HOME") .. "/Library/Application Support/Steam/steamapps/common/ProjectZomboid/Project Zomboid.app/Contents/Java/media/scripts/generated/items/normal.txt", "rb")
+    local gameItemsText = gameItems and gameItems:read("a") or nil
+    if gameItems then gameItems:close() end
     for icon in scripts:gmatch("Icon = ([%w_]+)") do
-        check(io.open(MEDIA .. "textures/Item_" .. icon .. ".png"), "icône manquante : " .. icon)
+        if VANILLA_LOOK[icon] then
+            check(gameItemsText == nil or gameItemsText:find(VANILLA_LOOK[icon], 1, true), "icône du jeu inconnue : " .. icon)
+        else
+            check(io.open(MEDIA .. "textures/Item_" .. icon .. ".png"), "icône manquante : " .. icon)
+        end
     end
+    for model in scripts:gmatch("WorldStaticModel = (Base%.[%w_]+)") do
+        check(VANILLA_LOOK[model] and (gameItemsText == nil or gameItemsText:find(VANILLA_LOOK[model], 1, true)), "modèle du jeu inconnu : " .. model)
+    end
+    -- le carton : un double-clic le déballe en 12 cellules (comme les boîtes de 12 du jeu)
+    local box = scripts:match("item RayCellBox%s*(%b{})") or ""
+    local unpack = scripts:match("craftRecipe RGEN_UnpackRayCellBox%s*(%b{})") or ""
+    check(box:find("DoubleClickRecipe = RGEN_UnpackRayCellBox,", 1, true), "carton : double-clic = déballer")
+    check(unpack:find("item 1 [RayGenerator.RayCellBox]", 1, true) and unpack:find("item 12 RayGenerator.RayCell,", 1, true)
+        and unpack:find("timedAction = UnPackBox_Small,", 1, true), "déballer : 1 carton -> 12 cellules, action du jeu")
     for mesh in scripts:gmatch("mesh = RayGenerator/([%w_]+)") do
         check(io.open(MEDIA .. "models_X/RayGenerator/" .. mesh .. ".x"), "maillage manquant : " .. mesh)
     end
@@ -704,6 +728,8 @@ local MUTATIONS = {
     { "server/RayGenerator/RGEN_Loot.lua", "table.insert(list.items, e[1] * multiplier)", "table.insert(list.items, e[1])" },
     { "server/RayGenerator/RGEN_Loot.lua", "if not isClient() then", "if true then" },
     { "server/RayGenerator/RGEN_Loot.lua", '{ 4, "CrateGenerator" },', '{ 4, "CrateGenerators" },' },
+    { "server/RayGenerator/RGEN_Loot.lua", '{ 3, "RadioFactoryComponents" },', '{ 3, "RadioFactoryComponent" },' },
+    { "server/RayGenerator/RGEN_Loot.lua", '    ["RayGenerator.RayCellBox"] = {', '    ["RayGenerator.RayCellBx"] = {' },
     { "client/RayGenerator/RGEN_Client.lua", 'getText("ContextMenu_RGEN_InsertAll", n)', 'getText("ContextMenu_RGEN_Fill", n)' },
 }
 

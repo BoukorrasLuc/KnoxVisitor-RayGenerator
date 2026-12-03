@@ -9,6 +9,10 @@
 --   ToolStoreBooks          livres des quincailleries (42 magasins) et étagères des garages
 --   MagazineRackMixed       présentoirs à magazines (épiceries, stations-service, pharmacies...)
 --   ArmyStorageElectronics  matériel électronique des dépôts de l'armée
+--   RadioFactoryComponents  (0.2.0) l'usine de radios de Louisville, la seule de la carte (pièces radiofactory,
+--                           radiostorage, radioshipping, autour de 12552, 3700), et deux autres pièces d'expédition
+--                           de radios (West Point, et à l'est de Louisville près de l'aéroport) : 4 tirages par
+--                           meuble ; le carton de 12 cellules de la « commande permanente 58-K »
 -- Pour comparer : la revue du jeu qui apprend le générateur (ElectronicsMag4) a un poids de 6 dans
 -- CrateGenerator et de 2 ailleurs. La nôtre est plus rare.
 --
@@ -33,6 +37,9 @@ RG.LOOT = {
         { 4, "CrateGenerator" },
         { 1, "ElectricianTools" },
         { 1, "ArmyStorageElectronics" },
+    },
+    ["RayGenerator.RayCellBox"] = {
+        { 3, "RadioFactoryComponents" },
     },
 }
 

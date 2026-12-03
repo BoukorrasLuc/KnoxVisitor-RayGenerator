@@ -11,6 +11,8 @@
       environ 142, donc 71 = la moitié) ou d'une batterie de voiture (100 000 : 2000 = 2 %), comme les cellules
       du Retro Ray Gun. Liste de batteries de voiture écrite à la main (pas l'étiquette base:carbattery) : la
       cellule du Ray Saber porte cette étiquette et ne doit pas servir ici.
+    - Déballer le carton de cellules (0.2.0) : comme les boîtes de 12 du jeu (UnpackBox12 et ses voisines,
+      media/scripts/generated/recipes/recipes_packing.txt) : même action, même durée, possible dans le noir.
     mode:keep = l'outil n'est pas consommé.
 */
 module RayGenerator
@@ -81,6 +83,22 @@ module RayGenerator
         outputs
         {
             item 4 RayGenerator.RayCell,
+        }
+    }
+
+    craftRecipe RGEN_UnpackRayCellBox
+    {
+        timedAction = UnPackBox_Small,
+        time = 50,
+        Tags = InHandCraft;Packing;CanBeDoneInDark,
+        category = Packing,
+        inputs
+        {
+            item 1 [RayGenerator.RayCellBox] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 12 RayGenerator.RayCell,
         }
     }
 }

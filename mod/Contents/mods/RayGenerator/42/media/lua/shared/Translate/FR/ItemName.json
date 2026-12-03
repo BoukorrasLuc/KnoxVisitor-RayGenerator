@@ -1,5 +1,6 @@
 {
     "RayGenerator.RayGenerator": "Générateur à rayons",
     "RayGenerator.RayCell": "Cellule à rayons",
-    "RayGenerator.RayGeneratorMagazine": "L'Énergie de demain, vol. 1 : le générateur à rayons"
+    "RayGenerator.RayGeneratorMagazine": "L'Énergie de demain, vol. 1 : le générateur à rayons",
+    "RayGenerator.RayCellBox": "Carton de cellules à rayons"
 }

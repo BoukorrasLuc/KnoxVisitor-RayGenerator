@@ -1,5 +1,6 @@
 {
     "RayGenerator.RayGenerator": "Ray Generator",
     "RayGenerator.RayCell": "Ray Cell",
-    "RayGenerator.RayGeneratorMagazine": "Tomorrow's Power, Vol. 1: The Ray Generator"
+    "RayGenerator.RayGeneratorMagazine": "Tomorrow's Power, Vol. 1: The Ray Generator",
+    "RayGenerator.RayCellBox": "Box of Ray Cells"
 }

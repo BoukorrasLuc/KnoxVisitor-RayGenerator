@@ -2,6 +2,32 @@
 
 Légende des tests en jeu : ✅ vu en jeu · ❌ problème vu en jeu · ⏳ pas encore testé.
 
+## 0.2.0 — 03/12/2026 (pas encore essayée en jeu)
+
+**La commande 58-K.** L'usine de radios de Louisville, la seule de la carte (12552, 3700, sur la Dixie Highway),
+garde des **cartons de 12 cellules à rayons**, tamponnés « Commande permanente 58-K ». C'est l'étape 7 de la feuille
+de route de l'histoire de la série Knox Visitor ; le carton se comprend seul et ne nomme aucun autre mod.
+
+- Objet `RayGenerator.RayCellBox` (« Carton de cellules à rayons », 1,5 kg) : comme les boîtes de 12 du jeu
+  (`Base.BatteryBox`) : colis générique du jeu (`Parcel_Small_Food`, `Parcel_Food_Small`), pas de nouvelle image.
+- Recette `RGEN_UnpackRayCellBox` (« Déballer les cellules à rayons ») : 1 carton → 12 cellules, l'action et la
+  durée du jeu pour les boîtes de 12 (`UnPackBox_Small`, 50), possible dans le noir ; aussi par double-clic.
+- Butin : poids 3 dans `RadioFactoryComponents` (4 tirages par meuble), tirée seulement par l'atelier, le stockage
+  et l'expédition de l'usine de radios, et par deux autres pièces d'expédition de radios (West Point, et à l'est de
+  Louisville près de l'aéroport) : **≈ 9,3 % par meuble** (`loot_chance.py`, préréglage Apocalypse). L'option
+  « Multiplicateur de butin » s'applique aussi.
+- README : section « Le carton de la commande 58-K » avec le plan de l'usine et la carte du comté (`pz_map.py`).
+
+Bancs : `lua dev/test_raygen.lua` 10 cas OK (le carton : double-clic = déballer, 1 → 12, action du jeu ; icône et
+modèle du jeu prouvés par les scripts du jeu ; butin à l'usine seulement) ; mutations 33 attrapées sur 33 (2 de
+plus).
+
+### ⏳ À essayer en jeu
+
+1. Aller à l'usine de radios de Louisville (12552, 3700) avec `-debug`, fouiller les meubles : trouver un carton.
+2. Double-cliquer dessus : 12 cellules ; le carton disparaît. Au sol, il a l'aspect d'un colis.
+3. Multijoueur : un autre joueur voit les mêmes meubles (butin du serveur).
+
 ## 0.1.2 — 01/12/2026
 
 **Textes de l'histoire de la série.** Le 01/12/2026, le joueur a validé l'histoire de la série Knox Visitor (relecture

@@ -5,5 +5,6 @@
     "Tooltip_RGEN_Full": "The generator is full.",
     "Tooltip_RGEN_NoCells": "You need Ray Cells (Crafting > Electrical: \"Make Ray Cells\").",
     "Tooltip_RGEN_NoCellsRRG": "You need Ray Cells or the ray gun's Energy Cells.",
-    "Tooltip_RGEN_Gain": "Charge: up to +%1%%"
+    "Tooltip_RGEN_Gain": "Charge: up to +%1%%",
+    "Tooltip_RGEN_RayCellBox": "Twelve Ray Cells, packed at the factory. Stamped \"Standing order 58-K\"."
 }

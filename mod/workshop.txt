@@ -19,6 +19,7 @@ description=[h2]Getting one[/h2]
 description=[b]Build it[/b]: read "Tomorrow's Power, Vol. 1: The Ray Generator" or reach Electrical 8. Then, with Electrical 5, a screwdriver and a wrench: one working generator (any kind, it keeps its condition), one car battery, 2 Amplifiers, 4 Electric Wires, 15 Scrap Electronics and a Green Light Bulb. Hold the generator in both hands while you build.
 description=[b]Ray Cells[/b] (Electrical 2, screwdriver): half a Battery's charge and 2 Scrap Electronics make 4 cells. A Car Battery works too (Electrical 3, 2% of its charge).
 description=[b]Find[/b] the magazine and a few cells, rarely: electronics stores, tool stores, magazine racks, Army storage.
+description=[b]Boxes of 12 Ray Cells[/b], stamped "Standing order 58-K": at the Louisville radio factory (the only one on the map) and two radio shipping rooms. Double-click to unpack.
 description=
 description=[h2]The Knox Visitor series[/h2]
 description=In the 1950s, pulp magazines and kids' TV promised ray guns, ray sabers and endless power. Tinkerers built copies that half work. On the night of July 4, 1993, something came down in Knox County carrying the real thing. Five linked mods; each works alone.

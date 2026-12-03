@@ -1,5 +1,6 @@
 {
     "RGEN_AssembleRayGenerator": "Assemble Ray Generator",
     "RGEN_MakeRayCells": "Make Ray Cells",
-    "RGEN_MakeRayCellsCarBattery": "Make Ray Cells (Car Battery)"
+    "RGEN_MakeRayCellsCarBattery": "Make Ray Cells (Car Battery)",
+    "RGEN_UnpackRayCellBox": "Unpack Ray Cells"
 }

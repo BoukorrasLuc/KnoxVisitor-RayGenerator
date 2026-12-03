@@ -5,5 +5,6 @@
     "Tooltip_RGEN_Full": "Le générateur est plein.",
     "Tooltip_RGEN_NoCells": "Il faut des Cellules à rayons (Artisanat > Électricité : « Fabriquer des cellules à rayons »).",
     "Tooltip_RGEN_NoCellsRRG": "Il faut des Cellules à rayons ou des Cellules d'énergie du pistolet à rayons.",
-    "Tooltip_RGEN_Gain": "Charge : jusqu'à +%1 %%"
+    "Tooltip_RGEN_Gain": "Charge : jusqu'à +%1 %%",
+    "Tooltip_RGEN_RayCellBox": "Douze cellules à rayons, emballées à l'usine. Tampon « Commande permanente 58-K »."
 }

@@ -17,6 +17,10 @@
     La Cellule à rayons : 1 cellule = 1/20 du plein (option de partie). Elle se fabrique comme les cellules du
     Retro Ray Gun (une demi-pile ou 2 % d'une batterie de voiture, et 2 Pièces électroniques, pour 4).
     La revue apprend la recette du générateur (aussi apprise d'office au niveau 8 en Électricité).
+
+    0.2.0, « Commande 58-K » : le carton de 12 cellules de l'usine de radios. Il se fait comme les boîtes de 12 du
+    jeu (Base.BatteryBox, media/scripts/generated/items/normal.txt : colis générique Parcel_Small_Food /
+    Parcel_Food_Small, DoubleClickRecipe) : un double-clic le déballe. 12 x 0,1 + 0,3 d'emballage.
 */
 module RayGenerator
 {
@@ -49,6 +53,18 @@ module RayGenerator
         MetalValue = 2.0,
         WorldStaticModel = RayGenerator.RayCellGround,
         Tags = base:hasmetal,
+    }
+
+    item RayCellBox
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 1.5,
+        Icon = Parcel_Small_Food,
+        WorldStaticModel = Base.Parcel_Food_Small,
+        Tooltip = Tooltip_RGEN_RayCellBox,
+        Tags = base:hasmetal;base:ignorezombiedensity,
+        DoubleClickRecipe = RGEN_UnpackRayCellBox,
     }
 
     /* OnCreate, comme les revues du jeu : « Relire » et pas d'ennui en moins à la relecture. */
