@@ -9,7 +9,7 @@ zombies l'entendent à peine. Il est meilleur qu'un générateur du jeu, mais pa
 Dans l'histoire de la [série Knox Visitor](#la-série-knox-visitor), c'est le générateur des bricoleurs, d'après une revue
 des années 50 ; le vrai, le Cœur du Visiteur, est au site du crash de Knox Visitor (mod facultatif).
 
-Version **0.2.0** · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
+Version **0.2.1** (quatre langues de plus) · jeu 42.22 et plus (écrit pour 42.22.2) · solo (multijoueur : prévu, non testé).
 Identifiants : Mod ID `RayGenerator` (nom dans la liste des mods : « Knox Ray Generator ») · Workshop ID pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
