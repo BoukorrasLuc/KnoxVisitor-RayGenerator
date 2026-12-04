@@ -1,0 +1,44 @@
+# Multijoueur
+
+Règle de la série : chaque mod marche en solo, sur un serveur dédié et en partie hébergée. Knox Ray Generator est écrit
+pour que **le serveur décide** ; les joueurs ne font qu'afficher et demander.
+
+## Qui exécute quoi
+
+| Quoi | Qui l'exécute | Comment |
+|---|---|---|
+| Poser, brancher, allumer, consommation, usure, ramasser | le jeu (serveur) | `complete()` des actions du jeu et calcul horaire de `IsoGenerator.update` sur le serveur |
+| Insérer des cellules | le joueur lance l'action ; le **serveur** revérifie, retire les cellules, ajoute la charge et l'envoie à tous | `RGEN_InsertCellsAction:complete()` ne tourne qu'en solo ou sur le serveur (`LuaTimedActionNew.complete`) ; le joueur envoie les champs nommés comme les paramètres de `new` (`generator`, `cellType`, `count` : `NetTimedAction.set/parse`) ; le serveur ne rappelle pas `isValid`, donc `complete()` revérifie tout ; `sendRemoveItemFromContainer` pour l'inventaire, `setFuel` envoie la charge |
+| Refuser l'essence | le joueur (menu sans « Ajouter du carburant ») et le serveur (action du jeu `ISAddFuel` refusée) | `RGEN_Client.lua`, `RGEN_InsertCellsAction.lua` |
+| Effacer les fumées | le **serveur** (le drapeau est envoyé à tous) | `RGEN_Server.lua` : `setToxic(false)` prévient tous les joueurs |
+| Protéger la charge | le **serveur** annule toute hausse qui ne vient pas des cellules (valeur envoyée par un client modifié, essence, commande de debug) | ModData `RGEN_fuel` de l'objet, sauvé avec lui, jamais lu par les joueurs |
+| Butin (revue, cellules, carton) | le serveur | listes remplies dans `server/` ; `ItemPickerJava.Parse` relancé seulement hors client |
+| Modèle 3D, menu, fenêtre d'infos | chaque joueur | le modèle est lié à la tuile au démarrage de chaque jeu ; rien n'est envoyé |
+
+- Le fichier `server/RayGenerator/RGEN_Server.lua` commence par `if isClient() then return end` : dans le jeu, le
+  dossier `server/` est aussi chargé chez les joueurs, et ce fichier s'y arrête tout de suite.
+- Aucun message réseau propre au mod : tout passe par l'action (envoyée par le jeu) et par les paquets du jeu
+  (`setFuel`, `setToxic`, retrait d'objet).
+
+## Pour l'administrateur
+
+- Fichier du serveur (`.ini`) : `Mods=RayGenerator`, et `WorkshopItems=` avec le numéro Workshop une fois publié.
+- Rien à régler. Les options de partie sont sur la page « Knox Ray Generator » (README).
+- Une commande de debug qui remplit le réservoir sera annulée sur ce générateur (charge protégée).
+
+## Tester à plusieurs
+
+« Héberger » depuis le menu (vrai serveur, mais l'hôte est administrateur et l'anti-triche est coupé), puis un
+deuxième ordinateur qui rejoint la partie (le mod copié dans son `Zomboid/mods/` s'il n'est pas sur le Workshop).
+Lire `console.txt` des deux ordinateurs ; en `-debug`, les lignes `[RayGenerator]` disent `isClient` et `isServer`.
+
+À regarder : un joueur insère des cellules, l'autre voit la charge monter (fenêtre d'infos) ; les cellules
+disparaissent de l'inventaire du premier ; générateur allumé dans une maison, aucun des deux ne se fatigue ; une
+cellule de trop ou un bidon d'essence ne change rien ; après un redémarrage du serveur, la charge est la même.
+
+## État
+
+- Hors jeu : le banc `dev/test_raygen.lua` fait tourner chaque cas en solo, sur un serveur et chez un joueur, chacun
+  dans son propre environnement Lua (`essais.md`). ✅
+- En jeu, solo : essai du 2026-12-04 (`CHANGELOG.md`, 0.2.1). ✅
+- En jeu, à plusieurs : ⏳ jamais essayé.

@@ -2,10 +2,16 @@
 
 Légende des tests en jeu : ✅ vu en jeu · ❌ problème vu en jeu · ⏳ pas encore testé.
 
+## Non publié
+
+- Bug connu, trouvé à la relecture du 2026-12-04 : générateur à rayons et Cœur du Visiteur allumés dans le même
+  bâtiment → fumées gardées (chaque mod compte l'autre comme un autre générateur) ; correction proposée : ignorer
+  `KnoxVisitor.VisitorCore` dans `S.otherGeneratorRunning` sauf si `CoreEnabled` est coupé.
+
 ## 0.2.1 — 04/12/2026
 
 **Essai du 04/12/2026 (soir)**, solo, `-debug`, dans une partie de Knox Visitor. Vu dans le journal, sans erreur du
-mod : un générateur à rayons vide sur le site du crash (2959, 11783, niveau 2) ; « Insérer des cellules » avec
+mod : un générateur à rayons, posé par le joueur en mode debug sur le site du crash (2959, 11783, niveau 2), vide ; « Insérer des cellules » avec
 1 cellule : carburant 0,50 sur 10, soit 5 % (option « Cellules pour un plein » à 20) ✅ ; partie rechargée : toujours
 0,50 ✅. Usine de radios de Louisville visitée : pas de carton trouvé (≈ 9,3 % par meuble : ce n'est pas encore un
 problème). ⏳ Pas encore vu : le carton 58-K, 5 cellules et « remplir », le courant dans la maison, les langues, le

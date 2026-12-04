@@ -35,7 +35,7 @@ Le mod marche **seul** ; avec les autres mods de la série, il se branche en dou
 
 ## Le générateur : un vrai générateur du jeu
 
-Recherche moteur reprise : `scratchpad/crash_v2/energie/E_energie.md` (preuves dans le code 42.22.2).
+Recherche moteur reprise : `E_energie.md` (hors dépôt) (preuves dans le code 42.22.2).
 
 - L'objet `RayGenerator.RayGenerator` porte l'étiquette `base:generator` et une tuile (`WorldObjectSprite`) : le
   poser le change en `IsoGenerator` (`IsoGridSquare.AddWorldInventoryItem`). Brancher, allumer, éteindre, réparer,
