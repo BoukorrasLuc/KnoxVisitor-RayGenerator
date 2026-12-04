@@ -2,11 +2,28 @@
 
 Légende des tests en jeu : ✅ vu en jeu · ❌ problème vu en jeu · ⏳ pas encore testé.
 
-## Non publié
+## 0.2.2 — 04/12/2026
 
-- Bug connu, trouvé à la relecture du 2026-12-04 : générateur à rayons et Cœur du Visiteur allumés dans le même
-  bâtiment → fumées gardées (chaque mod compte l'autre comme un autre générateur) ; correction proposée : ignorer
-  `KnoxVisitor.VisitorCore` dans `S.otherGeneratorRunning` sauf si `CoreEnabled` est coupé.
+**Correction : générateur à rayons et Cœur du Visiteur (Knox Visitor) dans le même bâtiment.** Jusqu'à la 0.2.1,
+chaque mod comptait la machine de l'autre comme un générateur qui fume, et aucun n'effaçait les fumées : avec les
+réglages par défaut, le bâtiment restait toxique (trouvé en relisant le code le 2026-12-04, pas vu en jeu).
+Maintenant le générateur à rayons ne compte plus le Cœur tant que l'option de Knox Visitor « Cœur du Visiteur :
+énergie sans fin » est active (par défaut) : le bâtiment est assaini. Option coupée, le Cœur brûle de l'essence et
+fume : il compte, comme un générateur à essence.
+
+- `RGEN_Core.lua` : `RG.isFumelessCore`, un générateur dont `IsoGenerator.getGeneratorItemType()` vaut
+  `KnoxVisitor.VisitorCore`, sauf si `SandboxVars.KnoxVisitor.CoreEnabled` est coupée. `RGEN_Server.lua` :
+  `S.otherGeneratorRunning` l'ignore. Sans Knox Visitor, rien ne change. Knox Visitor n'a pas besoin de changer :
+  c'est le générateur à rayons qui efface les fumées du bâtiment.
+- README (anglais et français) et `docs/` : l'avertissement ⚠️ est retiré.
+
+Tests :
+- ✅ banc hors jeu : 11 cas TOUT OK, dont un nouveau « Cœur du Visiteur (Knox Visitor) dans le même bâtiment »
+  (option par défaut, coupée, remise ; avec un générateur à essence en plus) ; mutations 36 sur 36 (3 nouvelles,
+  dont le retour au code de la 0.2.1) ; `kahlua_limits.py` 0 fonction au-dessus de 200 locales ;
+  `check_translations.py` 0 erreur ; `check_readme.py` 0 erreur.
+- ⏳ en jeu : générateur à rayons et Cœur allumés dans la même maison : pas de fatigue qui monte, fenêtre d'infos sans
+  avertissement.
 
 ## 0.2.1 — 04/12/2026
 

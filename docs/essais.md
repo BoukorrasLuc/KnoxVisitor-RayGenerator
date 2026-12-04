@@ -18,10 +18,11 @@ lua dev/test_raygen.lua --mutations   # chaque mutation du code du mod doit fair
 - Le dossier `server/` est chargé aussi chez le joueur (comme dans le jeu), le dossier `client/` jamais sur le
   serveur. L'envoi d'une action au serveur imite `NetTimedAction` (42.22.2) : le joueur lit les champs nommés comme
   les paramètres de `new`, le serveur rappelle `new` avec ces valeurs puis `complete` (jamais `isValid`).
-- 10 cas (0.2.1), dont le carton (double-clic = déballer, 1 → 12, action du jeu ; icône et modèle du jeu prouvés par
+- 11 cas (0.2.2), dont le Cœur du Visiteur dans le même bâtiment (option de Knox Visitor active, coupée, remise ;
+  avec un générateur à essence en plus), le carton (double-clic = déballer, 1 → 12, action du jeu ; icône et modèle du jeu prouvés par
   les scripts du jeu ; butin à l'usine seulement) et les fichiers de langue (chaque langue comparée à EN fichier par
   fichier, chaque clé du code Lua, chaque recette, objet et option dans les 8 dossiers, un `Mod.json` avec la
-  description). Mutations : 33 attrapées sur 33.
+  description). Mutations : 36 attrapées sur 36.
 
 ## Autres contrôles
 
@@ -31,7 +32,8 @@ lua dev/test_raygen.lua --mutations   # chaque mutation du code du mod doit fair
 | README et docs : sections, liens, images, noms en jeu, version, bandeau de la série | `check_readme.py .` (skill pz-mod-docs) |
 | Fonctions Lua sous la limite de 200 variables locales de Kahlua | `kahlua_limits.py` (skill pz-mod-docs) |
 
-Contrôles de la 0.2.1 : `check_translations.py` 0 erreur ; banc 10 cas TOUT OK ; mutations 33 / 33 ;
+Contrôles de la 0.2.2 : banc 11 cas TOUT OK ; mutations 36 / 36 ; `kahlua_limits.py` et `check_readme.py` : voir le
+CHANGELOG. Contrôles de la 0.2.1 : `check_translations.py` 0 erreur ; banc 10 cas TOUT OK ; mutations 33 / 33 ;
 `check_readme.py` 0 erreur.
 
 ## Essais en jeu
@@ -52,7 +54,7 @@ Lancer le jeu avec `-debug`. Fichier à lire après un essai : `~/Zomboid/consol
 | Recettes des cellules (pile, batterie de voiture) | ⏳ |
 | Avec Knox Retro Ray Gun : ses cellules dans le menu | ⏳ |
 | Avec Knox Visitor : 1 à 2 Cellules à rayons dans la caisse K-7 | ⏳ |
-| Avec Knox Visitor : un générateur à rayons et un Cœur du Visiteur dans le même bâtiment (bug attendu d'après le code : fumées, `technique.md` § 11) | ⏳ |
+| Avec Knox Visitor : un générateur à rayons et un Cœur du Visiteur allumés dans la même maison : pas de fumées (pas de fatigue qui monte), fenêtre d'infos sans avertissement (corrigé en 0.2.2, `technique.md` § 11) | ⏳ |
 | Le carton 58-K à l'usine de radios de Louisville (12552, 3700) ; double-clic = 12 cellules ; au sol, l'aspect d'un colis | ⏳ (usine visitée le 2026-12-04, pas de carton trouvé : ≈ 9,3 % par meuble, pas encore un problème) |
 | Le nom « Knox Ray Generator » dans la liste des mods et sur la page d'options ; l'infobulle du générateur ; le nom de l'option « Accepter les cellules du Knox Retro Ray Gun » ; la description dans la liste des mods | ⏳ |
 | Langues : Español (España) puis Español (México), Português (Brasil), Russian, Chinese (Simplified) : noms, infobulles, menus, options de partie, description traduite (en chinois, des caractères peuvent manquer, comme dans les menus du jeu) | ⏳ |

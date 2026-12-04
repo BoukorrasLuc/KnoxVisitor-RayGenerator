@@ -4,7 +4,8 @@
 --    chaque heure de jeu (IsoGenerator.setActivated et IsoGenerator.update, jeu 42.22.2 ; seul IsoGenerator
 --    appelle IsoBuilding.setToxic). Dans un bâtiment toxique, un personnage sans masque se fatigue puis perd de
 --    la vie (IsoGameCharacter.updateInternal). À chaque tick, si un générateur à rayons allumé est dans un
---    bâtiment toxique et qu'AUCUN autre générateur (à essence) n'y tourne, on enlève le drapeau
+--    bâtiment toxique et qu'AUCUN autre générateur qui fume n'y tourne (à essence ; le Cœur du Visiteur de Knox
+--    Visitor ne compte pas tant qu'il est sans fumées : RG.isFumelessCore), on enlève le drapeau
 --    (setToxic(false) prévient tous les joueurs). Le drapeau ne reste donc posé qu'un tick par heure.
 -- 2. Rien d'autre que des cellules. Le serveur garde la dernière charge connue (ModData RGEN_fuel). La charge
 --    ne doit que baisser (consommation calculée par le jeu, sur le serveur) ou monter par l'action « Insérer
@@ -46,12 +47,13 @@ function S.register(gen)
     return true
 end
 
--- Un autre générateur (pas à rayons) allumé dans ce bâtiment ?
+-- Un autre générateur qui fume (ni à rayons, ni Cœur du Visiteur sans fumées) allumé dans ce bâtiment ?
 function S.otherGeneratorRunning(building)
     local list = getCell():getProcessIsoObjects()
     for i = 0, list:size() - 1 do
         local o = list:get(i)
-        if o and instanceof(o, "IsoGenerator") and o:isActivated() and not RG.isRayGenerator(o) then
+        if o and instanceof(o, "IsoGenerator") and o:isActivated() and not RG.isRayGenerator(o)
+                and not RG.isFumelessCore(o) then
             local sq = o:getSquare()
             if sq and sq:getBuilding() == building then return true end
         end

@@ -11,7 +11,7 @@ Knox Ray Generator adds a home-built generator, red and chrome, put together fro
 instead of gas: **no toxic fumes**, so it can run inside your house, and zombies only hear it from 4 tiles, against
 20 to 25 for a regular generator. Better than a gas generator, but not endless.
 
-Version **0.2.1** · Build 42.22+ · single player and multiplayer · 6 languages · Mod ID `RayGenerator` · Workshop: coming soon
+Version **0.2.2** · Build 42.22+ · single player and multiplayer · 6 languages · Mod ID `RayGenerator` · Workshop: coming soon
 
 <!-- in-game animation: coming -->
 
@@ -153,8 +153,8 @@ Each mod works on its own. Together:
   default).
 - **Knox Ray Saber**: its Ray Saber Cell does not go in. It recharges on the game's Car Battery Charger, which the Ray
   Generator can power: accepting it would make an endless generator.
-- ⚠️ **Knox Visitor**: a Ray Generator and a Visitor's Core running in the same building leave it toxic (each mod only
-  clears the fumes when no other generator runs in the building). Keep them in separate buildings until the fix.
+- **Knox Visitor**: a Ray Generator and a Visitor's Core can run in the same building without fumes. If you turn off
+  Knox Visitor's option "Visitor's Core: endless power", the Core burns fuel and gives off fumes like any generator.
 
 ## How it works
 
@@ -164,8 +164,8 @@ and reads its noise (4 tiles) and wear (1 chance in 120 per hour of running, aga
 item. A 3D model is tied to that tile, so you see the jar instead of the red generator. The game's tank stays the
 same; each cell adds a twentieth of it, and the consumption is the game's own. "Add Fuel" is removed from the menu and
 the game's refuel action refuses it; "Insert Cells" takes its place. Only a running generator makes a building toxic:
-all the time, the server clears that flag when a Ray Generator runs there and no other generator does (a gas
-generator, or a Visitor's Core: see ⚠️).
+all the time, the server clears that flag when a Ray Generator runs there and no other generator gives off fumes (a
+gas generator; a Visitor's Core only when its "endless power" option is off).
 
 Full details, with the game code each point was checked against (in French): [docs/technique.md](docs/technique.md).
 
@@ -176,7 +176,6 @@ Full details, with the game code each point was checked against (in French): [do
 - The menu tooltips say "Ray Generator"; the tile tooltip on hover keeps the game's name.
 - Tank and power range: the game's (hard-coded or shared by all generators).
 - Like any generator in the game, badly damaged (20 % or less) it can catch fire or explode.
-- ⚠️ With Knox Visitor: fumes if a Visitor's Core runs in the same building (see above).
 
 ## Languages
 

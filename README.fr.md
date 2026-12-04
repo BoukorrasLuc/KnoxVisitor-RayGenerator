@@ -12,7 +12,7 @@ Knox Ray Generator ajoute un générateur fait maison, rouge et chrome, monté a
 aux **cellules** au lieu de l'essence : **pas de fumées toxiques**, il peut tourner dans la maison, et les zombies ne
 l'entendent qu'à 4 cases, contre 20 à 25 pour un générateur du jeu. Meilleur qu'un groupe électrogène, mais pas infini.
 
-Version **0.2.1** · Build 42.22+ · solo et multijoueur · 6 langues · Mod ID `RayGenerator` · Workshop : bientôt
+Version **0.2.2** · Build 42.22+ · solo et multijoueur · 6 langues · Mod ID `RayGenerator` · Workshop : bientôt
 
 <!-- in-game animation: coming -->
 
@@ -158,9 +158,9 @@ Chaque mod marche seul. Ensemble :
   du Knox Retro Ray Gun », activée par défaut).
 - **Knox Ray Saber** : sa Cellule de sabre à rayons n'entre pas. Elle se recharge sur le Chargeur de batterie du jeu,
   que le générateur à rayons peut alimenter : l'accepter en ferait un générateur sans fin.
-- ⚠️ **Knox Visitor** : un générateur à rayons et un Cœur du Visiteur allumés dans le même bâtiment le laissent
-  toxique (chaque mod n'efface les fumées que si aucun autre générateur ne tourne dans le bâtiment). Mettez-les dans
-  deux bâtiments différents en attendant la correction.
+- **Knox Visitor** : un générateur à rayons et un Cœur du Visiteur peuvent tourner dans le même bâtiment, sans
+  fumées. Si vous coupez l'option de Knox Visitor « Cœur du Visiteur : énergie sans fin », le Cœur brûle de l'essence
+  et fume comme tout générateur.
 
 ## Comment ça marche
 
@@ -171,7 +171,8 @@ heure de marche, contre 30 pour le rouge). Un modèle 3D est lié à cette tuile
 générateur rouge. Le réservoir du jeu reste le même ; chaque cellule en ajoute un vingtième, et la consommation est
 celle du jeu. « Ajouter du carburant » disparaît du menu et l'action du jeu le refuse ; « Insérer des cellules » prend
 sa place. Seul un générateur allumé rend un bâtiment toxique : à chaque instant, le serveur efface ce drapeau si un
-générateur à rayons y tourne et aucun autre générateur (à essence, ou le Cœur du Visiteur : voir ⚠️).
+générateur à rayons y tourne et aucun autre générateur qui fume (à essence ; le Cœur du Visiteur seulement si son
+option « énergie sans fin » est coupée).
 
 Le détail, avec le code du jeu qui prouve chaque point : [docs/technique.md](docs/technique.md).
 
@@ -182,7 +183,6 @@ Le détail, avec le code du jeu qui prouve chaque point : [docs/technique.md](do
 - Les infobulles du menu disent « Générateur à rayons » ; l'infobulle de la tuile au survol reste celle du jeu.
 - Réservoir et portée : ceux du jeu (codés en dur ou communs à tous les générateurs).
 - Comme tout générateur du jeu, très abîmé (20 % ou moins), il peut prendre feu ou exploser.
-- ⚠️ Avec Knox Visitor : fumées si un Cœur du Visiteur tourne dans le même bâtiment (voir plus haut).
 
 ## Langues
 

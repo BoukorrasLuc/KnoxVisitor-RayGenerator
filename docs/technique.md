@@ -59,7 +59,7 @@ Valeurs des générateurs du jeu relues dans `media/scripts/generated/items/norm
 | | Générateur rouge du jeu | Générateur à rayons |
 |---|---|---|
 | Carburant | 10 unités d'essence | 20 cellules (option 5 à 100), même durée qu'un plein |
-| Fumées dans un bâtiment | oui (fatigue puis blessures) | **non** (le serveur efface le drapeau, sauf si un autre générateur, à essence ou le Cœur du Visiteur (§ 11), tourne dans le même bâtiment) |
+| Fumées dans un bâtiment | oui (fatigue puis blessures) | **non** (le serveur efface le drapeau, sauf si un autre générateur qui fume tourne dans le même bâtiment : à essence, ou le Cœur du Visiteur quand son option « énergie sans fin » est coupée, § 11) |
 | Réservoir, portée | 10, 20 cases | identiques (codés en dur ou communs à tous) |
 
 **Usure 1/120** : à chaque heure de marche, le jeu enlève 1 ou 2 points d'état avec une chance sur
@@ -197,15 +197,17 @@ que l'objet de l'autre mod existe (`getScriptManager():FindItem`).
   multijoueur (un de chaque par monde en solo) et **un seul Cœur du Visiteur par monde**. Le Cœur est le vrai
   générateur des visiteurs : énergie sans fin, sa propre tuile et ses propres sons ; le générateur à rayons en est la
   copie humaine, d'après la même promesse des années 50.
-- ⚠️ **Bug trouvé dans le code (2026-12-04), pas vu en jeu : un générateur à rayons et un Cœur du Visiteur allumés
-  dans le même bâtiment le laissent toxique.** Chaque mod n'efface les fumées que si aucun *autre* générateur ne
-  tourne dans le bâtiment : `S.otherGeneratorRunning` (`RGEN_Server.lua`) compte le Cœur comme un autre générateur,
-  et `Core.otherFumes` (`KV_VisitorCoreServer.lua`) compte le générateur à rayons comme un vrai générateur. Aucun des
-  deux n'efface le drapeau. Cela arrive avec les réglages par défaut : option « Pas de fumées toxiques » activée ici et
-  `CoreEnabled` activée dans Knox Visitor (relu par un second agent le 2026-12-04 : `RGEN_Server.lua` l. 50-60,
-  `KV_VisitorCoreServer.lua` l. 100-130). Correction proposée (dans ce mod seul, elle suffit) : dans `S.otherGeneratorRunning`,
-  ignorer un générateur dont `getGeneratorItemType()` vaut `KnoxVisitor.VisitorCore`, sauf si l'option de partie
-  `KnoxVisitor.CoreEnabled` est coupée (le Cœur redevient alors un générateur ordinaire qui fume).
+- **Générateur à rayons et Cœur du Visiteur dans le même bâtiment : corrigé en 0.2.2.** Chaque mod n'efface les
+  fumées que si aucun *autre* générateur qui fume ne tourne dans le bâtiment. Jusqu'à la 0.2.1,
+  `S.otherGeneratorRunning` (`RGEN_Server.lua`) comptait le Cœur comme un autre générateur, et `Core.otherFumes`
+  (`KV_VisitorCoreServer.lua`, l. 100-110) compte le générateur à rayons comme un vrai générateur : aucun des deux
+  n'effaçait le drapeau, et le bâtiment restait toxique avec les réglages par défaut (trouvé en relisant le code le
+  2026-12-04, pas vu en jeu). Depuis la 0.2.2, `S.otherGeneratorRunning` ignore le Cœur grâce à `RG.isFumelessCore`
+  (`RGEN_Core.lua`) : un générateur dont `IsoGenerator.getGeneratorItemType()` vaut `KnoxVisitor.VisitorCore` (le
+  type que le jeu lit sur sa tuile ; ramassé, il rend bien un Cœur), sauf si l'option de partie
+  `KnoxVisitor.CoreEnabled` est coupée (le Cœur brûle alors de l'essence et fume : il compte). Knox Visitor ne change
+  pas : c'est le générateur à rayons qui efface le drapeau, à chaque tick. Sans Knox Visitor, aucun générateur n'a ce
+  type et rien ne change. Banc : cas « Cœur du Visiteur (Knox Visitor) dans le même bâtiment » et 3 mutations.
 - **Les papiers de l'histoire** (Knox Visitor, spoiler) expliquent d'où viennent les copies : la revue de 1954 qui
   apprend à monter un pistolet à rayons, le jouet rouge « de l'armée » laissé chez un prêteur sur gages, les
   projecteurs XM-58 de l'armée, « copies de l'objet 57-E ».

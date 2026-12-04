@@ -408,6 +408,41 @@ case("multijoueur : l'action passe du joueur au serveur", function()
     check(cgen.fuel == 0, "le joueur ne change rien lui-même")
 end)
 
+case("serveur : Cœur du Visiteur (Knox Visitor) dans le même bâtiment", function()
+    -- Bug de la 0.2.1 : chaque mod comptait l'autre comme un générateur qui fume, et personne n'effaçait les fumées.
+    local G, gen, p, b, sq = setup("server")
+    local S = G.RayGenerator.Server
+    local core = G.newGenerator("KnoxVisitor.VisitorCore", G.newSquare(12, 20, 0, b, false))
+    core.activated = true
+    gen.activated = true
+    table.insert(G.processList, core); table.insert(G.processList, gen)
+    G.fire("LoadGridsquare", sq)
+    b.toxic = true
+    G.fire("OnTick")
+    check(b.toxic == false, "Cœur sans fumées (option par défaut) : il ne compte pas, fumées effacées")
+    -- option « énergie sans fin » de Knox Visitor coupée : le Cœur brûle de l'essence et fume
+    G.SandboxVars.KnoxVisitor = { CoreEnabled = false }
+    S.gasCache = {}
+    b.toxic = true
+    G.fire("OnTick")
+    check(b.toxic == true, "Cœur à l'essence (CoreEnabled coupée) : fumées gardées")
+    G.SandboxVars.KnoxVisitor = { CoreEnabled = true }
+    S.gasCache = {}
+    G.fire("OnTick")
+    check(b.toxic == false, "CoreEnabled remise : fumées effacées")
+    -- un générateur à essence en plus : il compte toujours
+    local vg = G.newGenerator("Base.Generator", G.newSquare(13, 20, 0, b, false))
+    vg.activated = true
+    table.insert(G.processList, vg)
+    S.gasCache = {}
+    b.toxic = true
+    G.fire("OnTick")
+    check(b.toxic == true, "Cœur + générateur à essence : fumées gardées")
+    -- sans Knox Visitor : aucun générateur n'a ce type, rien ne change pour les autres
+    check(G.RayGenerator.isFumelessCore(vg) == false, "un générateur à essence n'est pas un Cœur")
+    check(G.RayGenerator.isFumelessCore(gen) == false, "le générateur à rayons n'est pas un Cœur")
+end)
+
 case("serveur : fumées, charge, registre", function()
     local G, gen, p, b, sq = setup("server")
     local S = G.RayGenerator.Server
@@ -746,6 +781,9 @@ local MUTATIONS = {
     { "shared/TimedActions/RayGenerator/RGEN_InsertCellsAction.lua", "    if RG.isRayGenerator(self.generator) then return false end\n    return vanillaAddFuelIsValid(self)", "    return vanillaAddFuelIsValid(self)" },
     { "shared/TimedActions/RayGenerator/RGEN_InsertCellsAction.lua", "    if RG.isRayGenerator(self.generator) then return false end\n    return vanillaAddFuelComplete(self)", "    return vanillaAddFuelComplete(self)" },
     { "server/RayGenerator/RGEN_Server.lua", "if isClient() then return end", "" },
+    { "server/RayGenerator/RGEN_Server.lua", "\n                and not RG.isFumelessCore(o) then", " then" },
+    { "shared/RayGenerator/RGEN_Core.lua", "return not (vars ~= nil and vars.CoreEnabled == false)", "return true" },
+    { "shared/RayGenerator/RGEN_Core.lua", "if obj:getGeneratorItemType() ~= RG.KV_CORE then return false end", "" },
     { "server/RayGenerator/RGEN_Server.lua", "        if gas then return false end\n", "" },
     { "server/RayGenerator/RGEN_Server.lua", "if not RG.noFumes() or not gen:isActivated() then return false end", "if not gen:isActivated() then return false end" },
     { "server/RayGenerator/RGEN_Server.lua", "        gen:setFuel(last)\n", "" },

@@ -22,6 +22,7 @@ RG.ITEM = "RayGenerator.RayGenerator"
 RG.CELL = "RayGenerator.RayCell"
 RG.RRG_CELL = "RetroRayGun.EnergyCell"
 RG.SABER_CELL = "PlasmaSaber.SaberCell"
+RG.KV_CORE = "KnoxVisitor.VisitorCore"   -- Knox Visitor : le Cœur du Visiteur (lien doux, voir RG.isFumelessCore)
 -- Tuile du générateur posé : le générateur rouge du jeu tourné vers le sud. Le jeu ne pose jamais un
 -- générateur avec cette tuile (MOGenerator.lua remplace ceux de la carte par Base.Generator, tuile _0), donc
 -- elle ne désigne que le nôtre. Son modèle 3D est lié à la tuile par le bloc spriteModel du même nom
@@ -74,6 +75,19 @@ function RG.isCellType(fullType)
         if t == fullType then return true end
     end
     return false
+end
+
+-- Le Cœur du Visiteur (mod Knox Visitor) est-il un générateur sans fumées ? Oui tant que son option « énergie sans
+-- fin » (KnoxVisitor.CoreEnabled, activée par défaut) est active : Knox Visitor efface alors lui-même ses fumées. Il
+-- ne compte donc pas comme « un autre générateur » dans le bâtiment ; sinon chacun des deux mods garderait les
+-- fumées à cause de l'autre (bug trouvé le 2026-12-04, corrigé en 0.2.2). Option coupée : le Cœur brûle de
+-- l'essence et fume comme les autres, il compte. Reconnu par le type que le jeu associe à sa tuile
+-- (IsoGenerator.getGeneratorItemType, comme le nôtre) ; sans Knox Visitor, aucun générateur n'a ce type.
+function RG.isFumelessCore(obj)
+    if obj == nil or not instanceof(obj, "IsoGenerator") then return false end
+    if obj:getGeneratorItemType() ~= RG.KV_CORE then return false end
+    local vars = SandboxVars and SandboxVars.KnoxVisitor
+    return not (vars ~= nil and vars.CoreEnabled == false)
 end
 
 -- Est-ce notre générateur ? (le type que le jeu associe à sa tuile)
