@@ -4,6 +4,13 @@ Légende des tests en jeu : ✅ vu en jeu · ❌ problème vu en jeu · ⏳ pas 
 
 ## 0.2.1 — 04/12/2026
 
+**Essai du 04/12/2026 (soir)**, solo, `-debug`, dans une partie de Knox Visitor. Vu dans le journal, sans erreur du
+mod : un générateur à rayons vide sur le site du crash (2959, 11783, niveau 2) ; « Insérer des cellules » avec
+1 cellule : carburant 0,50 sur 10, soit 5 % (option « Cellules pour un plein » à 20) ✅ ; partie rechargée : toujours
+0,50 ✅. Usine de radios de Louisville visitée : pas de carton trouvé (≈ 9,3 % par meuble : ce n'est pas encore un
+problème). ⏳ Pas encore vu : le carton 58-K, 5 cellules et « remplir », le courant dans la maison, les langues, le
+multijoueur.
+
 - `Translate/FR/Mod.json` : la description de la liste des mods en français aussi.
 
 **Quatre langues de plus : espagnol, portugais du Brésil, russe et chinois simplifié.** Traductions faites par IA,
