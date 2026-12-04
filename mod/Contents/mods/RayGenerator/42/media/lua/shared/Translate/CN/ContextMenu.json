@@ -1,0 +1,6 @@
+{
+    "ContextMenu_RGEN_InsertCells": "装入电池",
+    "ContextMenu_RGEN_InsertOne": "1节电池",
+    "ContextMenu_RGEN_InsertN": "%1节电池",
+    "ContextMenu_RGEN_InsertAll": "装满: %1节电池"
+}

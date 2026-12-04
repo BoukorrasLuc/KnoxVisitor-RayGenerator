@@ -1,0 +1,6 @@
+{
+    "RGEN_AssembleRayGenerator": "Собрать лучевой генератор",
+    "RGEN_MakeRayCells": "Изготовить лучевые ячейки",
+    "RGEN_MakeRayCellsCarBattery": "Изготовить лучевые ячейки (автомобильный аккумулятор)",
+    "RGEN_UnpackRayCellBox": "Распаковать лучевые ячейки"
+}

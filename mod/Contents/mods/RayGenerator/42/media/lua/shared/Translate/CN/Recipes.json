@@ -1,0 +1,6 @@
+{
+    "RGEN_AssembleRayGenerator": "组装射线发电机",
+    "RGEN_MakeRayCells": "制作射线电池",
+    "RGEN_MakeRayCellsCarBattery": "制作射线电池 (汽车电池)",
+    "RGEN_UnpackRayCellBox": "拆开盒装射线电池"
+}

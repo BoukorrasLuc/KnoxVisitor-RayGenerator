@@ -599,18 +599,43 @@ local function listFiles(dir, ext)
     return out
 end
 
+-- Une clé par ligne (le format des fichiers du mod) : un \"…\": dans un texte n'est pas pris pour une clé.
 local function jsonKeys(path)
     local keys = {}
-    for k in readFile(path):gmatch('"([^"]+)"%s*:') do keys[k] = true end
+    for line in readFile(path):gmatch("[^\n]+") do
+        local k = line:match('^%s*"([^"]+)"%s*:')
+        if k then keys[k] = true end
+    end
     return keys
 end
 
+-- Langues livrées (décembre 2026) : EN, FR, puis ES (copié dans ES_MX et ES_CL), PTBR, RU, CN.
+local LANGS = { "FR", "ES", "ES_MX", "ES_CL", "PTBR", "RU", "CN" }
+
 case("fichiers : Lua (Kahlua), traductions, scripts", function()
-    local fr, en = {}, {}
-    for _, f in ipairs(listFiles(LUA .. "shared/Translate/FR", ".json")) do for k in pairs(jsonKeys(f)) do fr[k] = true end end
+    local en, tr = {}, {}
     for _, f in ipairs(listFiles(LUA .. "shared/Translate/EN", ".json")) do for k in pairs(jsonKeys(f)) do en[k] = true end end
-    for k in pairs(fr) do check(en[k], "clé FR sans EN : " .. k) end
-    for k in pairs(en) do check(fr[k], "clé EN sans FR : " .. k) end
+    -- chaque langue : mêmes fichiers et mêmes clés que EN, fichier par fichier ; Mod.json traduit la description
+    -- du mod.info dans le gestionnaire de mods (Translator.readModTranslation)
+    for _, lang in ipairs(LANGS) do
+        tr[lang] = {}
+        for _, f in ipairs(listFiles(LUA .. "shared/Translate/EN", ".json")) do
+            local name = f:match("([^/]+)%.json$")
+            local path = LUA .. "shared/Translate/" .. lang .. "/" .. name .. ".json"
+            local ok, keys = pcall(jsonKeys, path)
+            check(ok, lang .. " : fichier absent " .. name .. ".json")
+            if ok then
+                local ref = jsonKeys(f)
+                for k in pairs(ref) do check(keys[k], lang .. "/" .. name .. " : clé absente " .. k) end
+                for k in pairs(keys) do check(ref[k], lang .. "/" .. name .. " : clé absente en EN " .. k); tr[lang][k] = true end
+            end
+        end
+        if lang ~= "FR" then -- FR : pas de Mod.json (la description de mod.info est en anglais)
+            local mod = io.open(LUA .. "shared/Translate/" .. lang .. "/Mod.json", "rb")
+            check(mod and mod:read("a"):find('"description"', 1, true), lang .. " : Mod.json avec la description")
+            if mod then mod:close() end
+        end
+    end
     for _, f in ipairs(listFiles(LUA, ".lua")) do
         local rel = f:sub(#LUA + 1)
         local s = MUTATION and MUTATION[1] == rel and source(rel) or readFile(f)
@@ -621,7 +646,10 @@ case("fichiers : Lua (Kahlua), traductions, scripts", function()
         for str in code:gmatch('"([^"\n]*)"') do
             check(not str:find("[\128-\255]"), rel .. " : caractère non ASCII dans une chaîne : " .. str)
             if (str:match("^[A-Z][%w]*_RGEN_[%w_]+$") and not str:match("^Item_")) or str:match("^IGUI_RGEN_") then
-                check(fr[str] and en[str], rel .. " : clé de traduction manquante : " .. str)
+                check(en[str], rel .. " : clé de traduction manquante en EN : " .. str)
+                for _, lang in ipairs(LANGS) do
+                    check(tr[lang][str], rel .. " : clé de traduction manquante en " .. lang .. " : " .. str)
+                end
             end
         end
     end
@@ -659,9 +687,14 @@ case("fichiers : Lua (Kahlua), traductions, scripts", function()
     for snd in scripts:gmatch("file = media/sound/([%w_]+%.wav)") do
         check(io.open(MEDIA .. "sound/" .. snd), "son manquant : " .. snd)
     end
-    for name in scripts:gmatch("craftRecipe ([%w_]+)") do check(fr[name] and en[name], "recette sans nom : " .. name) end
+    local function named(key)
+        if not en[key] then return false end
+        for _, lang in ipairs(LANGS) do if not tr[lang][key] then return false end end
+        return true
+    end
+    for name in scripts:gmatch("craftRecipe ([%w_]+)") do check(named(name), "recette sans nom dans une langue : " .. name) end
     for name in scripts:gmatch("\n    item ([%w_]+)\n") do
-        check(fr["RayGenerator." .. name] and en["RayGenerator." .. name], "objet sans nom : " .. name)
+        check(named("RayGenerator." .. name), "objet sans nom dans une langue : " .. name)
     end
     check(scripts:find("WorldObjectSprite = appliances_misc_01_1,", 1, true) and scripts:find("spriteModel appliances_misc_01_1", 1, true),
         "tuile du générateur et modèle liés")
@@ -669,7 +702,8 @@ case("fichiers : Lua (Kahlua), traductions, scripts", function()
     check(not scripts:find("RayGenerator%.Generator"), "le nom d'objet ne contient pas « .Generator »")
     local opts = readFile(MEDIA .. "sandbox-options.txt")
     for o in opts:gmatch("option RayGenerator%.([%w_]+)") do
-        check(fr["Sandbox_RayGenerator_" .. o] and fr["Sandbox_RayGenerator_" .. o .. "_tooltip"], "option sans texte : " .. o)
+        check(named("Sandbox_RayGenerator_" .. o) and named("Sandbox_RayGenerator_" .. o .. "_tooltip"),
+            "option sans texte dans une langue : " .. o)
     end
     -- toutes les listes de butin existent dans le jeu (si le jeu est installé)
     local game = os.getenv("HOME") .. "/Library/Application Support/Steam/steamapps/common/ProjectZomboid/Project Zomboid.app/Contents/Java/media/lua/server/Items/ProceduralDistributions.lua"

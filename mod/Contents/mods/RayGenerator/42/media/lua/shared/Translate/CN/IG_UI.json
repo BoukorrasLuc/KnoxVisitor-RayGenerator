@@ -1,0 +1,7 @@
+{
+    "IGUI_RGEN_Type": "射线发电机",
+    "IGUI_RGEN_Cells": "电池: %1 / %2 (%3%%)",
+    "IGUI_RGEN_NoFumes": "电动: 无废气, 可以在室内运行.",
+    "IGUI_RGEN_HoursLeft": "续航: 约%1小时",
+    "IGUI_RGEN_DaysLeft": "续航: 约%1天"
+}

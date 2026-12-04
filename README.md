@@ -245,8 +245,22 @@ Pour les joueurs, rien ne change.
 
 | Langue | Code | Fichiers |
 |---|---|---|
-| Français | FR | `media/lua/shared/Translate/FR/*.json` |
-| Anglais | EN | `media/lua/shared/Translate/EN/*.json` |
+| Anglais | EN | `media/lua/shared/Translate/EN/` (`ContextMenu`, `IG_UI`, `ItemName`, `Recipes`, `Sandbox`, `Tooltip`) |
+| Français | FR | `media/lua/shared/Translate/FR/` (mêmes fichiers) |
+| Espagnol | ES, ES_MX, ES_CL | `media/lua/shared/Translate/ES/`, copié tel quel dans `ES_MX/` et `ES_CL/` ; plus `Mod.json` |
+| Portugais du Brésil | PTBR | `media/lua/shared/Translate/PTBR/` ; plus `Mod.json` |
+| Russe | RU | `media/lua/shared/Translate/RU/` ; plus `Mod.json` |
+| Chinois simplifié | CN | `media/lua/shared/Translate/CN/` ; plus `Mod.json` |
+
+Les traductions espagnole, portugaise, russe et chinoise sont **faites par IA, corrections bienvenues** (en
+commentaire sur la page Workshop). Le jeu affiche le mod dans sa langue ; une phrase qui manque reste en anglais.
+Vérifié dans le code du jeu 42.22.2 (détails dans « Sources et outils ») :
+- l'espagnol du Mexique et du Chili (`ES_MX`, `ES_CL`) ne reprend pas `ES` tout seul : sans la copie, ces joueurs
+  verraient l'anglais ;
+- `Mod.json` traduit la description dans la liste des mods ; le nom reste « Knox Ray Generator » ;
+- le jeu prend lui-même ses polices russe et chinoise ; sa police chinoise n'a pas tous les caractères simplifiés :
+  certains ne s'affichent pas, dans le mod comme dans les textes du jeu (⏳ à voir en jeu) ;
+- contrôle : `python3 -I -B ~/.claude/skills/pz-mod-docs/scripts/check_translations.py . --game "<dossier Java du jeu>"`.
 
 ## Questions fréquentes
 
@@ -308,6 +322,9 @@ sol réutilisent les maillages du jeu `WorldItems/Battery` et `WorldItems/Magazi
 | Recherche d'objets par type complet | `ItemContainer.compareType` |
 | Butin | `media/lua/server/Items/ProceduralDistributions.lua`, `Distributions.lua` |
 | Ingrédients | `media/scripts/generated/items/normal.txt`, `drainable.txt` |
+| Une phrase absente dans la langue du joueur reste en anglais ; `ES_MX` et `ES_CL` n'ont pas de langue de base (d'où la copie de `ES`) ; `Mod.json` traduit la description du `mod.info` dans la liste des mods ; un `language.json` dans un mod remplacerait la langue du jeu (le mod n'en a pas) | `Translator.forLanguageStack`, `Translator.tryFillMapFromFile`, `Translator.readModTranslation` (appelé par `ChooseGameInfo.readModInfoAux`), `LanguageFile` (clé `base`), `Languages.loadTranslateDirectory` ; `media/lua/shared/Translate/*/language.json` (aucun n'a de `base`) |
+| Le jeu charge lui-même ses polices selon la langue ; la police chinoise (la même que pour le chinois traditionnel, « Noto Sans TC », 15 862 caractères) n'a pas une partie des caractères simplifiés, qui ne sont pas dessinés | `TextManager.Init`, `TextManager.getFontFilePath`, `AngelCodeFont.render` ; `media/fonts/CN/fonts.txt`, `media/fonts/CN/1x/zomboidSmallChinese.fnt`, `media/fonts/RU/fonts.txt` |
+| Noms du jeu repris dans les traductions (objets, compétences, artisanat, options, « option de partie ») et registre de chaque langue (tutoiement, guillemets, point décimal) | `media/lua/shared/Translate/ES/`, `PTBR/`, `RU/`, `CN/` (`ItemName.json`, `IG_UI.json`, `Sandbox.json`, `UI.json`, `ContextMenu.json`) |
 
 ### Documentation et outils de la communauté
 
@@ -331,6 +348,7 @@ sol réutilisent les maillages du jeu `WorldItems/Battery` et `WorldItems/Magazi
 | `dev/test_raygen.lua` | banc d'essai |
 | `KnoxVisitor-RayGun/dev/jdis.py` | lecture du code du jeu (jar), sans décompilateur |
 | skill pz-mod-docs : `pz_where.py`, `loot_chance.py`, `pz_map.py`, `pz_style.py`, `check_readme.py` | où trouver, chances, carte (fichiers de carte du jeu), style des textures, contrôle du README |
+| `check_translations.py` (skill `pz-mod-docs`) | contrôle des traductions : dans chaque langue, mêmes clés, paramètres (`%1`, `%%`) et balises que EN, JSON valide sans clé en double, textes restés en anglais, caractères absents des polices du jeu (`--game`) |
 
 ### Recherches
 
