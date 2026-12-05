@@ -37,5 +37,47 @@ Cartes (skill pz-mod-docs) : `pz_where.py --list ElectricianTools ToolStoreBooks
 `pz_map.py --from-where … --overview`. Chances par meuble : `loot_chance.py --mod-loot <RGEN_Loot.lua> --item <objet>
 --scripts <dossier scripts du mod>`.
 
+Les trois cartes de `docs/images/` sont faites par `pz_map.py` (skill pz-mod-docs, hors dépôt), chacune en deux
+langues : en français (`x.png`) pour `README.fr.md` et docs/, en anglais (`x.en.png`) pour `README.md` ; mêmes
+points, seuls les libellés changent. Depuis la racine du dépôt (vérifié le 05/12/2026 : ces commandes refont à
+l'octet près les images du dépôt).
+
+`ou_trouver` : les 9 exemples que `pz_map.py --from-where where.json` choisit (une adresse par pièce et par ville, à
+tour de rôle ; 9 par défaut) sont repassés un par un avec `--point`, dans le même ordre, pour remplacer les noms
+internes des pièces (`electronicstore`, `toolstore`) par de vrais libellés. Les coordonnées se lisent dans la légende
+de la carte faite avec `--from-where`, ou dans les `examples` de `where.json`.
+
+```sh
+S=<dossier du skill pz-mod-docs>/scripts
+# magasins d'électronique et quincailleries : d'où viennent les 9 points
+python3 -I -B $S/pz_where.py --list ElectricianTools ToolStoreBooks --json > where.json
+python3 -I -B $S/pz_map.py --from-where where.json --overview --out ou_trouver_brut.png   # légende = noms des pièces
+# les mêmes points, avec leurs libellés
+python3 -I -B $S/pz_map.py --overview --lang fr --out docs/images/ou_trouver.png \
+ --point "13414,1478,Magasin d'électronique" --point "13279,1882,Quincaillerie" \
+ --point "6191,5359,Magasin d'électronique" --point "10880,9617,Quincaillerie" \
+ --point "2015,6392,Magasin d'électronique" --point "7445,8352,Quincaillerie" \
+ --point "442,9794,Magasin d'électronique" --point "8178,11294,Quincaillerie" \
+ --point "7293,8347,Magasin d'électronique"
+python3 -I -B $S/pz_map.py --overview --lang en --out docs/images/ou_trouver.en.png \
+ --point "13414,1478,Electronics store" --point "13279,1882,Tool store" \
+ --point "6191,5359,Electronics store" --point "10880,9617,Tool store" \
+ --point "2015,6392,Electronics store" --point "7445,8352,Tool store" \
+ --point "442,9794,Electronics store" --point "8178,11294,Tool store" \
+ --point "7293,8347,Electronics store"
+# l'usine de radios et les deux autres pièces d'expédition de radios (une couleur par type)
+python3 -I -B $S/pz_map.py --overview --by-label --width 900 --lang fr --out docs/images/usine_radios.png \
+ --point "12552,3700,Usine de radios" --point "12021,7134,Expédition de radios" --point "15595,2786,Expédition de radios"
+python3 -I -B $S/pz_map.py --overview --by-label --width 900 --lang en --out docs/images/usine_radios.en.png \
+ --point "12552,3700,Radio factory" --point "12021,7134,Radio shipping" --point "15595,2786,Radio shipping"
+# plan de l'usine
+python3 -I -B $S/pz_map.py --span 300x200 --lang fr --out docs/images/usine_radios_plan.png \
+ --point "12552,3700,Usine de radios de Louisville"
+python3 -I -B $S/pz_map.py --span 300x200 --lang en --out docs/images/usine_radios_plan.en.png \
+ --point "12552,3700,Louisville radio factory"
+```
+
+`where.json` et `ou_trouver_brut.png` sont des fichiers de travail : ne pas les versionner.
+
 Bandeau de la série dans les deux README : `serie_sync.py KnoxVisitor-RayGenerator` (skill pz-mod-docs), puis
 `serie_sync.py --check KnoxVisitor-RayGenerator`. Ne pas écrire le bandeau à la main.

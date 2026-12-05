@@ -57,15 +57,15 @@ wait at the Louisville radio factory.
 | <img src="docs/images/icone_raycell.png" width="32" alt=""> | **Ray Cell** | military crates in offices, electronics store shelves, army storage | about 3 % per military crate, 2.5 % per electronics shelf |
 | | **Box of Ray Cells** (12 cells) | workshop, storage and shipping rooms of the Louisville radio factory; two other radio shipping rooms, in West Point (12021, 7134) and east of Louisville (15595, 2786) | about 9 % per container |
 
-<img src="docs/images/ou_trouver.png" width="640" alt="County map: numbered electronics stores and tool stores">
+<img src="docs/images/ou_trouver.en.png" width="640" alt="County map: numbered electronics stores and tool stores">
 
 *Some electronics stores and tool stores (not all).* Addresses, odds per container, every room (in French):
 [docs/ou-trouver.md](docs/ou-trouver.md).
 
 ### Box of Ray Cells: standing order 58-K
 
-<img src="docs/images/usine_radios_plan.png" width="480" alt="Louisville street map: the radio factory on the Dixie Highway, at 12552, 3700">
-<img src="docs/images/usine_radios.png" width="480" alt="County map: the Louisville radio factory and two other radio shipping rooms, in West Point and east of Louisville">
+<img src="docs/images/usine_radios_plan.en.png" width="480" alt="Louisville street map: the radio factory on the Dixie Highway, at 12552, 3700">
+<img src="docs/images/usine_radios.en.png" width="480" alt="County map: the Louisville radio factory and two other radio shipping rooms, in West Point and east of Louisville">
 
 *The Louisville radio factory on the Dixie Highway (12552, 3700), the only one on the map (red dot), and two other
 radio shipping rooms (blue dots: West Point and east of Louisville).*
