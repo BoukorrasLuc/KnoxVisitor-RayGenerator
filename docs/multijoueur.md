@@ -41,4 +41,10 @@ cellule de trop ou un bidon d'essence ne change rien ; après un redémarrage du
 - Hors jeu : le banc `dev/test_raygen.lua` fait tourner chaque cas en solo, sur un serveur et chez un joueur, chacun
   dans son propre environnement Lua (`essais.md`). ✅
 - En jeu, solo : essai du 2026-12-04 (`CHANGELOG.md`, 0.2.1). ✅
-- En jeu, à plusieurs : ⏳ jamais essayé.
+- En jeu, à plusieurs : ✅ en partie, essai multijoueur local de la série Knox du 2026-12-05 (un serveur dédié et deux
+  jeux sur un même Mac, plan : `KnoxVisitor/docs/multijoueur/test_multijoueur.md`, étape 8). Le joueur 2 pose le
+  générateur à rayons dans une maison, le branche, y met 20 cellules (de 0 à 100 %) et l'allume, par les actions du
+  menu ; le joueur 1 allume un Cœur du Visiteur (Knox Visitor) dans le même bâtiment. Le serveur voit les deux
+  machines allumées, la maison avec le courant et **pas toxique** (correction de la 0.2.2) ; la charge baisse
+  lentement (99,96 % après quelques minutes). ⏳ La fatigue et la fenêtre d'infos n'ont pas été regardées ; pas
+  encore essayé par deux personnes sur deux ordinateurs.

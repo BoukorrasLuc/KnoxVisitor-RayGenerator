@@ -12,7 +12,7 @@ Knox Ray Generator ajoute un générateur fait maison, rouge et chrome, monté a
 aux **cellules** au lieu de l'essence : **pas de fumées toxiques**, il peut tourner dans la maison, et les zombies ne
 l'entendent qu'à 4 cases, contre 20 à 25 pour un générateur du jeu. Meilleur qu'un groupe électrogène, mais pas infini.
 
-Version **0.2.2** · Build 42.22+ · solo et multijoueur · 6 langues · Mod ID `RayGenerator` · Workshop : bientôt
+Version **0.2.2** · Build 42.22+ · solo · multijoueur en test · 6 langues · Mod ID `RayGenerator` · Workshop : bientôt
 
 <!-- in-game animation: coming -->
 
@@ -146,16 +146,21 @@ Pas de touche ni d'option du joueur.
 
 ## Multijoueur
 
+> **Multijoueur : en test.** Essayé sur un seul ordinateur (un serveur local et deux jeux), pas encore par des joueurs
+> sur des ordinateurs différents. Sauvegardez votre monde avant, et [signalez les bugs](#signaler-un-bug).
+
 Pour les joueurs, rien ne change. Le serveur décide : il retire les cellules et ajoute la charge, efface les fumées,
 et annule toute hausse de la charge qui ne vient pas des cellules (essence versée par un joueur modifié, commande de
 debug). Chaque joueur dessine lui-même le modèle 3D, le menu et la fenêtre d'infos.
 
 - Serveur : `Mods=RayGenerator`, et `WorkshopItems=` avec le numéro Workshop une fois publié. Rien d'autre à régler.
 - Essais en jeu : en solo, le mod se charge sans erreur, une cellule est entrée (5 %) et la charge est restée après
-  rechargement ; rien d'autre n'est encore vu en jeu (le modèle 3D, les recettes, le courant dans une maison, l'absence
-  de fumées, 5 cellules et « Remplir », le refus de l'essence, le bruit pour les zombies, le carton 58-K, les langues,
-  une partie à plusieurs ; le côté serveur est contrôlé par un banc d'essai hors jeu) ; détails dans le
-  [CHANGELOG](CHANGELOG.md).
+  rechargement. En multijoueur, lors de l'essai local du 05/12/2026 (un serveur dédié et deux jeux sur un même
+  ordinateur) : le joueur 2 l'a posé dans une maison, branché, rempli de 20 cellules (de 0 à 100 %) et allumé, à côté
+  d'un Cœur du Visiteur de Knox Visitor allumé lui aussi ; la maison a le courant, sans fumées toxiques (journal du
+  serveur). Pas encore vus en jeu : le modèle 3D de près, les recettes, 5 cellules et « Remplir », le refus de
+  l'essence, le bruit pour les zombies, le carton 58-K, les langues (le côté serveur est aussi contrôlé par un banc
+  d'essai hors jeu) ; détails dans le [CHANGELOG](CHANGELOG.md).
 
 Qui exécute quoi, comment tester à plusieurs : [docs/multijoueur.md](docs/multijoueur.md).
 

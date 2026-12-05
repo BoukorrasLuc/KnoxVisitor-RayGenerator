@@ -4,6 +4,12 @@ Légende des tests en jeu : ✅ vu en jeu · ❌ problème vu en jeu · ⏳ pas 
 
 ## 0.2.2 — 04/12/2026
 
+**Essai en jeu, le 05/12/2026** (essai multijoueur local de la série Knox : un serveur dédié et deux jeux sur un même
+Mac). Le joueur 2 pose le générateur à rayons dans une maison, le branche, y met 20 cellules (de 0 à 100 %) et
+l'allume ; le joueur 1 allume un Cœur du Visiteur de Knox Visitor dans le même bâtiment. ✅ Le serveur voit les deux
+machines allumées, la maison avec le courant et **pas toxique** : la correction ci-dessous marche. La charge baisse
+lentement (99,96 %). ⏳ Pas regardés : la fatigue, la fenêtre d'infos, le modèle 3D de près.
+
 **Correction : générateur à rayons et Cœur du Visiteur (Knox Visitor) dans le même bâtiment.** Jusqu'à la 0.2.1,
 chaque mod comptait la machine de l'autre comme un générateur qui fume, et aucun n'effaçait les fumées : avec les
 réglages par défaut, le bâtiment restait toxique (trouvé en relisant le code le 2026-12-04, pas vu en jeu).
