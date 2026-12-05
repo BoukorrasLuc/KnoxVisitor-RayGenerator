@@ -47,6 +47,28 @@ Version **0.2.2** · Build 42.22+ · solo et multijoueur · 6 langues · Mod ID 
 2. Menu principal > Mods : cochez **Knox Ray Generator**. Partie existante : Charger > la partie > « Choisir les mods ».
 3. Aucune dépendance, aucun ordre de chargement.
 
+<details><summary>Installer une version téléchargée sur GitHub</summary>
+
+Pour essayer une version précise (un tag) sans le Workshop :
+
+1. Sur GitHub, ouvrez **Tags**, choisissez la version (par exemple `v0.2.2`) et téléchargez **Source code (zip)**.
+2. Dézippez-le : vous obtenez un dossier `KnoxVisitor-RayGenerator-0.2.2/`. Le jeu n'a besoin que de son dossier `mod/` (`Contents/`,
+   `preview.png`, `workshop.txt`) ; le reste est la documentation.
+3. Copiez `mod/` dans votre dossier `Zomboid/Workshop/` et renommez-le `RayGenerator` :
+   - Windows : `C:\Users\<nom>\Zomboid\Workshop\RayGenerator`
+   - macOS et Linux : `~/Zomboid/Workshop/RayGenerator` (sur macOS : Finder > Aller > Aller au dossier…)
+
+   Vérifiez le chemin : `Zomboid/Workshop/RayGenerator/Contents/mods/RayGenerator/42/mod.info`.
+4. Menu principal > Mods : cochez **Knox Ray Generator**, comme plus haut.
+
+Une seule copie à la fois : si vous êtes abonné sur le Workshop, ou si une ancienne copie est déjà dans
+`Zomboid/Workshop/`, désabonnez-vous ou retirez-la d'abord, sinon le jeu voit le mod deux fois. Revenir à une version
+plus ancienne peut abîmer une partie jouée avec une plus récente : copiez d'abord votre sauvegarde. En multijoueur, le
+serveur et chaque joueur doivent avoir exactement cette version : une copie prise sur GitHub ne se télécharge pas
+toute seule.
+
+</details>
+
 ## Où le trouver
 
 Le générateur lui-même ne se trouve jamais : **vous le fabriquez**. La revue et quelques cellules se trouvent,

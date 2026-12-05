@@ -45,6 +45,27 @@ Version **0.2.2** · Build 42.22+ · single player and multiplayer · 6 language
 2. Main menu > Mods: tick **Knox Ray Generator**. Existing save: Load > the save > "Choose mods".
 3. No requirements, no load order.
 
+<details><summary>Install a version downloaded from GitHub</summary>
+
+To try a given version (a tag) without the Workshop:
+
+1. On GitHub, open **Tags**, pick the version (for example `v0.2.2`) and download **Source code (zip)**.
+2. Unzip it: you get a folder `KnoxVisitor-RayGenerator-0.2.2/`. The game only needs its `mod/` folder (`Contents/`, `preview.png`,
+   `workshop.txt`); the rest is documentation.
+3. Copy `mod/` into your `Zomboid/Workshop/` folder and rename it `RayGenerator`:
+   - Windows: `C:\Users\<name>\Zomboid\Workshop\RayGenerator`
+   - macOS and Linux: `~/Zomboid/Workshop/RayGenerator` (on macOS: Finder > Go > Go to Folder…)
+
+   Check the path: `Zomboid/Workshop/RayGenerator/Contents/mods/RayGenerator/42/mod.info`.
+4. Main menu > Mods: tick **Knox Ray Generator**, as above.
+
+One copy at a time: if you are subscribed on the Workshop, or an older copy is already in `Zomboid/Workshop/`,
+unsubscribe or remove it first, or the game sees the mod twice. Going back to an older version can break a save
+played with a newer one: back up your save first. In multiplayer, the server and every player need exactly this
+version: a copy taken from GitHub is not downloaded automatically.
+
+</details>
+
 ## Where to find it
 
 The generator itself is never found: **you build it**. The magazine and a few cells turn up, rarely; boxes of 12 cells
