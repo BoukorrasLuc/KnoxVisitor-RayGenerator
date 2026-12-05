@@ -12,7 +12,7 @@ Knox Ray Generator ajoute un générateur fait maison, rouge et chrome, monté a
 aux **cellules** au lieu de l'essence : **pas de fumées toxiques**, il peut tourner dans la maison, et les zombies ne
 l'entendent qu'à 4 cases, contre 20 à 25 pour un générateur du jeu. Meilleur qu'un groupe électrogène, mais pas infini.
 
-Version **0.2.3** · Build 42.22+ · solo · multijoueur en test · 6 langues · Mod ID `RayGenerator` · Workshop : bientôt
+Version **0.2.3** · Build 42.22+ · solo · multijoueur en test · 6 langues · Mod ID `RayGenerator` · Workshop : [3851406433](https://steamcommunity.com/sharedfiles/filedetails/?id=3851406433)
 
 <!-- in-game animation: coming -->
 
@@ -22,11 +22,13 @@ Version **0.2.3** · Build 42.22+ · solo · multijoueur en test · 6 langues ·
 
 | | Mod | |
 |---|---|---|
-| <img src="docs/images/serie/knox_visitor.png" width="48" alt=""> | **[Knox Visitor](https://github.com/fb1cc8d3/KnoxVisitor)** | 4 juillet 1993 : une soucoupe s'écrase sur un poste de l'armée. L'armée boucle la zone. L'épave n'est jamais partie. |
-| <img src="docs/images/serie/retro_ray_gun.png" width="48" alt=""> | **[Knox Retro Ray Gun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)** | Un pistolet à rayons des années 50, à trouver ou à fabriquer. Un tir qui porte tue le zombie et le laisse en squelette. |
-| <img src="docs/images/serie/ray_saber.png" width="48" alt=""> | **[Knox Ray Saber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)** | Un sabre à rayons des couvertures pulp. Allumé, un coup tue un zombie. Éteint, ce n'est qu'une poignée en métal. |
+| <img src="docs/images/serie/knox_visitor.png" width="48" alt=""> | **[Knox Visitor](https://steamcommunity.com/sharedfiles/filedetails/?id=3851398407)** | 4 juillet 1993 : une soucoupe s'écrase sur un poste de l'armée. L'armée boucle la zone. L'épave n'est jamais partie. |
+| <img src="docs/images/serie/retro_ray_gun.png" width="48" alt=""> | **[Knox Retro Ray Gun](https://steamcommunity.com/sharedfiles/filedetails/?id=3851402377)** | Un pistolet à rayons des années 50, à trouver ou à fabriquer. Un tir qui porte tue le zombie et le laisse en squelette. |
+| <img src="docs/images/serie/ray_saber.png" width="48" alt=""> | **[Knox Ray Saber](https://steamcommunity.com/sharedfiles/filedetails/?id=3851404615)** | Un sabre à rayons des couvertures pulp. Allumé, un coup tue un zombie. Éteint, ce n'est qu'une poignée en métal. |
 | <img src="docs/images/serie/ray_generator.png" width="48" alt=""> | **Knox Ray Generator** (ce mod) | Un générateur fait maison des années 50 qui marche aux cellules : pas de fumées toxiques, et les zombies l'entendent à peine. |
-| <img src="docs/images/serie/knox_parachute.png" width="48" alt=""> | **[Knox Parachute](https://github.com/fb1cc8d3/KnoxParachute)** | Sautez d'un toit, dirigez-vous sous la voile, posez-vous sans une égratignure. Surplus de l'armée, ou à coudre. |
+| <img src="docs/images/serie/knox_parachute.png" width="48" alt=""> | **[Knox Parachute](https://steamcommunity.com/sharedfiles/filedetails/?id=3851407334)** | Sautez d'un toit, dirigez-vous sous la voile, posez-vous sans une égratignure. Surplus de l'armée, ou à coudre. |
+
+Les cinq d'un coup : [la collection de la série Knox](https://steamcommunity.com/sharedfiles/filedetails/?id=3851413692) sur le Workshop Steam.
 <!-- KNOX-SERIES:END -->
 
 ## En 30 secondes
@@ -43,7 +45,7 @@ Version **0.2.3** · Build 42.22+ · solo · multijoueur en test · 6 langues ·
 
 ## Installer
 
-1. Workshop : bientôt. En attendant, copiez le dossier `mod/` dans `~/Zomboid/Workshop/RayGenerator`.
+1. Abonnez-vous sur le [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851406433), ou copiez le dossier `mod/` dans `~/Zomboid/Workshop/RayGenerator`.
 2. Menu principal > Mods : cochez **Knox Ray Generator**. Partie existante : Charger > la partie > « Choisir les mods ».
 3. Aucune dépendance, aucun ordre de chargement.
 
@@ -153,7 +155,7 @@ Pour les joueurs, rien ne change. Le serveur décide : il retire les cellules et
 et annule toute hausse de la charge qui ne vient pas des cellules (essence versée par un joueur modifié, commande de
 debug). Chaque joueur dessine lui-même le modèle 3D, le menu et la fenêtre d'infos.
 
-- Serveur : `Mods=RayGenerator`, et `WorkshopItems=` avec le numéro Workshop une fois publié. Rien d'autre à régler.
+- Serveur : `Mods=RayGenerator`, et `WorkshopItems=3851406433`. Rien d'autre à régler.
 - Essais en jeu : en solo, le 05/12/2026, réseau électrique coupé : revue lue, générateur assemblé (il arrive posé
   au sol), 5 cellules puis « Remplir », allumé : toute la maison a le courant, sans fumées ; la fenêtre d'infos le dit
   en vert ; ramassé puis reposé, il garde sa charge ; pas d'« Ajouter du carburant » avec un bidon en main ; le carton

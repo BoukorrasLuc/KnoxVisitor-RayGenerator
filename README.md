@@ -11,7 +11,7 @@ Knox Ray Generator adds a home-built generator, red and chrome, put together fro
 instead of gas: **no toxic fumes**, so it can run inside your house, and zombies only hear it from 4 tiles, against
 20 to 25 for a regular generator. Better than a gas generator, but not endless.
 
-Version **0.2.3** · Build 42.22+ · single player · multiplayer in testing · 6 languages · Mod ID `RayGenerator` · Workshop: coming soon
+Version **0.2.3** · Build 42.22+ · single player · multiplayer in testing · 6 languages · Mod ID `RayGenerator` · Workshop: [3851406433](https://steamcommunity.com/sharedfiles/filedetails/?id=3851406433)
 
 <!-- in-game animation: coming -->
 
@@ -21,11 +21,13 @@ Version **0.2.3** · Build 42.22+ · single player · multiplayer in testing · 
 
 | | Mod | |
 |---|---|---|
-| <img src="docs/images/serie/knox_visitor.png" width="48" alt=""> | **[Knox Visitor](https://github.com/fb1cc8d3/KnoxVisitor)** | 4 July 1993: a saucer crashes on an army post. The army seals off the zone. The wreck never left. |
-| <img src="docs/images/serie/retro_ray_gun.png" width="48" alt=""> | **[Knox Retro Ray Gun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)** | A 1950s ray gun, found or built. A hit kills the zombie and drops it as a skeleton. |
-| <img src="docs/images/serie/ray_saber.png" width="48" alt=""> | **[Knox Ray Saber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)** | A ray saber off a pulp cover. Lit, one blow kills a zombie. Unlit, it is just a metal hilt. |
+| <img src="docs/images/serie/knox_visitor.png" width="48" alt=""> | **[Knox Visitor](https://steamcommunity.com/sharedfiles/filedetails/?id=3851398407)** | 4 July 1993: a saucer crashes on an army post. The army seals off the zone. The wreck never left. |
+| <img src="docs/images/serie/retro_ray_gun.png" width="48" alt=""> | **[Knox Retro Ray Gun](https://steamcommunity.com/sharedfiles/filedetails/?id=3851402377)** | A 1950s ray gun, found or built. A hit kills the zombie and drops it as a skeleton. |
+| <img src="docs/images/serie/ray_saber.png" width="48" alt=""> | **[Knox Ray Saber](https://steamcommunity.com/sharedfiles/filedetails/?id=3851404615)** | A ray saber off a pulp cover. Lit, one blow kills a zombie. Unlit, it is just a metal hilt. |
 | <img src="docs/images/serie/ray_generator.png" width="48" alt=""> | **Knox Ray Generator** (this mod) | A home-made 1950s generator that runs on cells: no toxic fumes, and zombies barely hear it. |
-| <img src="docs/images/serie/knox_parachute.png" width="48" alt=""> | **[Knox Parachute](https://github.com/fb1cc8d3/KnoxParachute)** | Jump off a rooftop, steer under the canopy, land without a scratch. Army surplus, or sew your own. |
+| <img src="docs/images/serie/knox_parachute.png" width="48" alt=""> | **[Knox Parachute](https://steamcommunity.com/sharedfiles/filedetails/?id=3851407334)** | Jump off a rooftop, steer under the canopy, land without a scratch. Army surplus, or sew your own. |
+
+All five in one click: [the Knox series collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3851413692) on the Steam Workshop.
 <!-- KNOX-SERIES:END -->
 
 ## In 30 seconds
@@ -41,7 +43,7 @@ Version **0.2.3** · Build 42.22+ · single player · multiplayer in testing · 
 
 ## Install
 
-1. Workshop: coming soon. Until then, copy the `mod/` folder to `~/Zomboid/Workshop/RayGenerator`.
+1. Subscribe on the [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851406433), or copy the `mod/` folder to `~/Zomboid/Workshop/RayGenerator`.
 2. Main menu > Mods: tick **Knox Ray Generator**. Existing save: Load > the save > "Choose mods".
 3. No requirements, no load order.
 
@@ -150,7 +152,7 @@ For players, nothing changes. The server decides: it removes the cells and adds 
 cancels any rise in charge that does not come from cells (gas poured by a modified client, a debug command). Each
 player draws the 3D model, the menu and the info window.
 
-- Server: `Mods=RayGenerator`, and `WorkshopItems=` with the Workshop number once published. Nothing else to set.
+- Server: `Mods=RayGenerator`, and `WorkshopItems=3851406433`. Nothing else to set.
 - In-game tests: in single player, on 2026-12-05, with the power grid off: magazine read, generator assembled (it
   lands placed on the floor), 5 cells then Fill up, switched on: the whole house has power, with no fumes; the info
   window says so in green; picked up and placed again, it keeps its charge; no Add fuel with a gas can in hand; the box
