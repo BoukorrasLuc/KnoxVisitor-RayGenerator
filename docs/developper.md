@@ -13,7 +13,7 @@
 | `mod/.../42/media/lua/client/RayGenerator/RGEN_Client.lua` | menu, fenêtre d'infos |
 | `mod/.../42/media/sandbox-options.txt` | options de partie (page « Knox Ray Generator ») |
 | `dev/modele/modele_jeu.py` | modèle « Le Bocal » dans le repère du jeu et texture usée (`make_energie.py` = constructeur du choix, `preview_model.py` = rendus) |
-| `make_assets.py` | icônes, textures de la cellule et de la revue, affiche, aperçu, son, images du README |
+| `make_assets.py` | icônes, textures de la cellule et de la revue, affiche, son, images du README |
 | `dev/test_raygen.lua` | banc d'essai hors jeu (`essais.md`) |
 | `docs/` | cette documentation (index : [`README.md`](README.md)) ; images dans `docs/images/`, vignettes de la série dans `docs/images/serie/` (faites par `serie_sync.py`) |
 
@@ -25,7 +25,7 @@ Lien symbolique `~/Zomboid/Workshop/RayGenerator` → `mod/` du dépôt ; puis c
 
 ```sh
 python3 -I -B dev/modele/modele_jeu.py     # modèle et texture usée
-python3 -I -B make_assets.py               # icônes, textures, affiche, aperçu, son, images du README
+python3 -I -B make_assets.py               # icônes, textures, affiche, son, images du README
 ```
 
 Vérifier que le constructeur rend bien le choix du joueur : `python3 -I -B dev/modele/modele_jeu.py --verifier=<dossier>`
@@ -81,3 +81,10 @@ python3 -I -B $S/pz_map.py --span 300x200 --lang en --out docs/images/usine_radi
 
 Bandeau de la série dans les deux README : `serie_sync.py KnoxVisitor-RayGenerator` (skill pz-mod-docs), puis
 `serie_sync.py --check KnoxVisitor-RayGenerator`. Ne pas écrire le bandeau à la main.
+
+## Image Workshop (`mod/preview.png`)
+
+Carré 512 × 512 au style de la série Knox (gabarit B, réclame pulp de 1954), comme les bannières des README. Il est
+fait par `make_bannieres.swift`, l'outil de bannières du skill `pz-mod-docs` de l'auteur (hors dépôt), à partir de
+l'image du mod : `CARRES=1 <binaire> <sortie>`, lancé depuis le dossier du script (il charge ses polices), puis
+`B/<clé>_512.png` copié en `mod/preview.png`. Les scripts d'images du dépôt ne l'écrivent pas.

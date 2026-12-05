@@ -8,7 +8,8 @@ Produit :
   du jeu ; la cellule et la revue sont dessinées ;
 - textures 3D de la cellule et de la revue au sol (media/textures/RayGenerator/*.png), dessinées sur la
   disposition des textures du jeu (pile, magazine) dont elles réutilisent les maillages ;
-- icon.png (64x64) et poster.png (512x512) du mod, mod/preview.png (256x256, Workshop) ;
+- icon.png (64x64) et poster.png (512x512) du mod (mod/preview.png, image Workshop : bannieres du skill,
+  voir docs/developper.md) ;
 - le son media/sound/RGEN_CellsIn.wav ;
 - les images du README (docs/images/).
 Style : celui du jeu (couleurs ternes, usées), comme la texture du modèle ; contrôle avec pz_style.py du skill.
@@ -352,7 +353,8 @@ def main():
     write_png(os.path.join(V42, "poster.png"), big)
     write_png(os.path.join(DOC, "affiche.png"), big)
     write_png(os.path.join(V42, "icon.png"), downscale_rgb(big, 8))
-    write_png(os.path.join(HERE, "mod", "preview.png"), downscale_rgb(big, 2))
+    # mod/preview.png (image Workshop) : carré 512 x 512 au style de la série Knox (gabarit B), fait par
+    # make_bannieres.swift du skill pz-mod-docs de l'auteur (CARRES=1) ; ce script ne l'écrit plus (05/12/2026).
     write_png(os.path.join(DOC, "rendu_jeu.png"), downscale(render_model(480 * 2, fill=0.9), 2))
     save_wav(os.path.join(SND, "RGEN_CellsIn.wav"), cells_in_sound())
     print("images et son écrits")
