@@ -2,13 +2,43 @@
 
 Légende des tests en jeu : ✅ vu en jeu · ❌ problème vu en jeu · ⏳ pas encore testé.
 
+## 0.2.3 — 05/12/2026
+
+**Correction : la recette d'assemblage consomme la batterie de voiture.** Jusqu'à la 0.2.2, « Assembler un générateur
+à rayons » vidait la batterie de voiture (charge 1,00 → 0) mais la laissait dans l'inventaire (vu en jeu en solo le
+05/12/2026, essai ci-dessous). L'ingrédient avait `flags[ItemCount]` sans `mode:destroy` : le jeu prenait les
+utilisations de la batterie au lieu de la batterie elle-même. Il porte maintenant `flags[ItemCount] mode:destroy`,
+comme la recette du jeu qui met une pile dans une lampe torche (`recipes_electrical.txt`, `item 1 [Base.Battery]
+flags[ItemCount] mode:destroy`). Une batterie de voiture vide ou chargée convient toujours, et elle est consommée.
+
+- `RGEN_Recipes.txt` : `mode:destroy` sur la batterie de voiture de `RGEN_AssembleRayGenerator`. Les recettes des
+  cellules ne changent pas (elles prennent bien 2 % de la charge, la batterie reste).
+- README (anglais et français), page Workshop, `docs/essais.md` : version 0.2.3, bug noté corrigé.
+
+Tests :
+- ✅ en jeu, solo (`-debug`), le 05/12/2026 : fabriqué avec une batterie de voiture **vide** (charge 0) : recette
+  possible, puis plus aucune batterie de voiture dans l'inventaire ; groupe électrogène, amplis et ampoule consommés ;
+  le générateur à rayons arrive posé au sol. Aucune erreur du mod.
+- ⏳ multijoueur : pas refait. En multijoueur, la recette est faite par le serveur avec le même script
+  (`ISHandcraftAction:complete`, jeu 42.22) ; le changement ne touche que ce script.
+
 ## 0.2.2 — 04/12/2026
 
 **Essai en jeu, le 05/12/2026** (essai multijoueur local de la série Knox : un serveur dédié et deux jeux sur un même
 Mac). Le joueur 2 pose le générateur à rayons dans une maison, le branche, y met 20 cellules (de 0 à 100 %) et
 l'allume ; le joueur 1 allume un Cœur du Visiteur de Knox Visitor dans le même bâtiment. ✅ Le serveur voit les deux
-machines allumées, la maison avec le courant et **pas toxique** : la correction ci-dessous marche. La charge baisse
-lentement (99,96 %). ⏳ Pas regardés : la fatigue, la fenêtre d'infos, le modèle 3D de près.
+machines allumées et la maison **pas toxique** : la correction ci-dessous marche. La charge baisse lentement
+(99,96 %). Le courant de la maison venait encore du réseau (premier jour de ce monde d'essai) : il ne prouve rien.
+
+**Essai en solo, le 05/12/2026 au soir** (mode debug, réseau électrique coupé, avec Knox Retro Ray Gun). ✅ La revue
+apprend la recette ; le générateur fabriqué arrive posé au sol ; le modèle 3D s'affiche ; branché, 5 cellules = 25 %,
+« Remplir » = 100 %, puis « Insérer des cellules » grisé ; allumé, les 194 cases de la maison ont le courant, le
+bâtiment n'est pas toxique et la fenêtre d'infos dit « aucune fumée » ; aucune option de carburant avec un bidon en
+main ; ramassé, il garde sa charge ; le carton donne 12 cellules ; la recette des cellules à la batterie de voiture
+prend 2 % de sa charge pour 4 cellules ; les cellules de Knox Retro Ray Gun sont comptées. Aucune erreur du mod.
+⚠️ La recette d'assemblage vide la batterie de voiture (1,00 → 0) mais la laisse dans l'inventaire : il manque
+`mode:destroy` à cet ingrédient (comme `item 1 [Base.Battery] flags[ItemCount] mode:destroy` dans une recette du
+jeu). Corrigé en 0.2.3.
 
 **Correction : générateur à rayons et Cœur du Visiteur (Knox Visitor) dans le même bâtiment.** Jusqu'à la 0.2.1,
 chaque mod comptait la machine de l'autre comme un générateur qui fume, et aucun n'effaçait les fumées : avec les

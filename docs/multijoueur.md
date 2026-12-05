@@ -45,6 +45,8 @@ cellule de trop ou un bidon d'essence ne change rien ; après un redémarrage du
   jeux sur un même Mac, plan : `KnoxVisitor/docs/multijoueur/test_multijoueur.md`, étape 8). Le joueur 2 pose le
   générateur à rayons dans une maison, le branche, y met 20 cellules (de 0 à 100 %) et l'allume, par les actions du
   menu ; le joueur 1 allume un Cœur du Visiteur (Knox Visitor) dans le même bâtiment. Le serveur voit les deux
-  machines allumées, la maison avec le courant et **pas toxique** (correction de la 0.2.2) ; la charge baisse
-  lentement (99,96 % après quelques minutes). ⏳ La fatigue et la fenêtre d'infos n'ont pas été regardées ; pas
-  encore essayé par deux personnes sur deux ordinateurs.
+  machines allumées et la maison **pas toxique** (correction de la 0.2.2) ; la charge baisse lentement (99,96 % après
+  quelques minutes). Le courant de la maison ne prouvait rien : dans ce monde d'essai, le réseau électrique marchait
+  encore (premier jour, `ElecShutModifier = 14`) ; le courant du générateur seul est vu en solo, réseau coupé
+  (`essais.md`). ⏳ La fatigue et la fenêtre d'infos n'ont pas été regardées en multijoueur ; pas encore essayé par
+  deux personnes sur deux ordinateurs.

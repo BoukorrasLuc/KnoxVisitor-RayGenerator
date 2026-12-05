@@ -11,7 +11,7 @@ Knox Ray Generator adds a home-built generator, red and chrome, put together fro
 instead of gas: **no toxic fumes**, so it can run inside your house, and zombies only hear it from 4 tiles, against
 20 to 25 for a regular generator. Better than a gas generator, but not endless.
 
-Version **0.2.2** · Build 42.22+ · single player · multiplayer in testing · 6 languages · Mod ID `RayGenerator` · Workshop: coming soon
+Version **0.2.3** · Build 42.22+ · single player · multiplayer in testing · 6 languages · Mod ID `RayGenerator` · Workshop: coming soon
 
 <!-- in-game animation: coming -->
 
@@ -49,8 +49,8 @@ Version **0.2.2** · Build 42.22+ · single player · multiplayer in testing · 
 
 To try a given version (a tag) without the Workshop:
 
-1. On GitHub, open **Tags**, pick the version (for example `v0.2.2`) and download **Source code (zip)**.
-2. Unzip it: you get a folder `KnoxVisitor-RayGenerator-0.2.2/`. The game only needs its `mod/` folder (`Contents/`, `preview.png`,
+1. On GitHub, open **Tags**, pick the version (for example `v0.2.3`) and download **Source code (zip)**.
+2. Unzip it: you get a folder `KnoxVisitor-RayGenerator-0.2.3/`. The game only needs its `mod/` folder (`Contents/`, `preview.png`,
    `workshop.txt`); the rest is documentation.
 3. Copy `mod/` into your `Zomboid/Workshop/` folder and rename it `RayGenerator`:
    - Windows: `C:\Users\<name>\Zomboid\Workshop\RayGenerator`
@@ -151,12 +151,14 @@ cancels any rise in charge that does not come from cells (gas poured by a modifi
 player draws the 3D model, the menu and the info window.
 
 - Server: `Mods=RayGenerator`, and `WorkshopItems=` with the Workshop number once published. Nothing else to set.
-- In-game tests: in single player, the mod loads without errors, a cell went in (5 %) and the charge was still there
-  after reloading. In multiplayer, in the local test of 2026-12-05 (a dedicated server and two games on one computer):
-  player 2 placed it in a house, plugged it in, filled it with 20 cells (0 to 100 %) and switched it on, next to a
-  Visitor's Core from Knox Visitor, also on; the house has power, with no toxic fumes (server log). Not yet seen in
-  game: the 3D model up close, the recipes, 5 cells and Fill up, gas refused, the noise for zombies, the 58-K box, the
-  languages (the server side is also checked by an off-game test bench); details in the [CHANGELOG](CHANGELOG.md).
+- In-game tests: in single player, on 2026-12-05, with the power grid off: magazine read, generator assembled (it
+  lands placed on the floor), 5 cells then Fill up, switched on: the whole house has power, with no fumes; the info
+  window says so in green; picked up and placed again, it keeps its charge; no Add fuel with a gas can in hand; the box
+  gives 12 cells; the cell recipes work as described. The assembly recipe used to drain the car battery but leave it in
+  your inventory: fixed in 0.2.3 (the battery is used up, seen in game). In multiplayer, in the local test the same day (a dedicated server and two games on
+  one computer): switched on next to a Visitor's Core from Knox Visitor, no toxic fumes according to the server. Not
+  yet seen in game: the noise for zombies, the 58-K box found as loot, the languages (the server side is also checked
+  by an off-game test bench); details in the [CHANGELOG](CHANGELOG.md).
 
 Who runs what, how to test with several players (in French): [docs/multijoueur.md](docs/multijoueur.md).
 

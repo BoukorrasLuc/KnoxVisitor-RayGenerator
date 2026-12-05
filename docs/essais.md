@@ -44,15 +44,15 @@ Lancer le jeu avec `-debug`. Fichier à lire après un essai : `~/Zomboid/consol
 |---|---|
 | Le mod se charge sans erreur avec les autres mods de la série | ✅ 0.1.0 (2026-12-01) ; ✅ 0.2.1 (2026-12-04) |
 | « Insérer des cellules » avec 1 cellule : 0,50 sur 10, soit 5 % (option à 20) ; charge gardée après rechargement | ✅ 2026-12-04, solo |
-| Le modèle 3D s'affiche à la place du générateur rouge, bien tourné (cadrans à gauche, batterie à droite) | ⏳ |
-| La recette apparaît après la revue ; elle marche avec le groupe électrogène en main, ou posé au sol à côté du personnage (`CanBeDoneFromFloor`) ; où arrive le générateur fabriqué (mains ou sol) | ⏳ |
-| Poser, brancher, allumer : la maison a le courant ; ramasser rend un générateur à rayons avec sa charge | ✅ poser, brancher, allumer, courant (2026-12-05, multijoueur local, serveur dédié) ; ⏳ ramasser |
-| « Insérer des cellules » : 5 cellules, « Remplir » ; cellules prises dans un sac ; plein = grisé | ✅ 20 cellules, de 0 à 100 % (2026-12-05, multijoueur local) ; ⏳ le reste |
-| Pas de « Ajouter du carburant » avec un bidon d'essence en main | ⏳ |
-| Allumé dans la maison : pas de fumées (pas de fatigue qui monte), fenêtre d'infos sans avertissement | ⏳ |
+| Le modèle 3D s'affiche à la place du générateur rouge, bien tourné (cadrans à gauche, batterie à droite) | ✅ affiché (2026-12-05, solo, capture) ; ⏳ le sens vu de près |
+| La recette apparaît après la revue ; elle marche avec le groupe électrogène en main, ou posé au sol à côté du personnage (`CanBeDoneFromFloor`) ; où arrive le générateur fabriqué (mains ou sol) | ✅ 2026-12-05, solo : apprise en lisant la revue (Électricité 5), fabriquée avec les pièces dans l'inventaire ; le générateur arrive **posé au sol** sous le personnage ; ❌ en 0.2.2, la batterie de voiture était vidée (1,00 → 0) mais restait dans l'inventaire ; ✅ corrigé en 0.2.3 (`mode:destroy`) : fabriqué le 2026-12-05 avec une batterie vide, elle est acceptée puis retirée, le groupe électrogène, les amplis et l'ampoule aussi, le générateur arrive posé |
+| Poser, brancher, allumer : la maison a le courant ; ramasser rend un générateur à rayons avec sa charge | ✅ 2026-12-05, solo, réseau coupé : 194 cases de la maison sur 194 ont le courant (2 luminaires, un réfrigérateur) ; ramassé, il garde sa charge (10 sur 10), reposé à 100 % ; en multijoueur local, posé, branché et allumé (le courant y venait encore du réseau) |
+| « Insérer des cellules » : 5 cellules, « Remplir » ; cellules prises dans un sac ; plein = grisé | ✅ 2026-12-05, solo : menu « 1 cellule », « 5 cellules », « Remplir : 20 cellules » ; 5 cellules = 25 %, puis plein = 100 % ; plein = grisé (« Le générateur est plein. ») ; les cellules du sac comptées dans l'infobulle ; ⏳ cellules prises dans un sac |
+| Pas de « Ajouter du carburant » avec un bidon d'essence en main | ✅ 2026-12-05, solo (bidon plein en main : aucune option de carburant dans le menu) |
+| Allumé dans la maison : pas de fumées (pas de fatigue qui monte), fenêtre d'infos sans avertissement | ✅ 2026-12-05, solo : bâtiment pas toxique après 12 minutes de jeu, fenêtre d'infos en vert « Électrique : aucune fumée » (capture) ; fatigue pas mesurable (mode debug) |
 | Zombies : ne viennent pas de loin au bruit | ⏳ |
-| Recettes des cellules (pile, batterie de voiture) | ⏳ |
-| Avec Knox Retro Ray Gun : ses cellules dans le menu | ⏳ |
+| Recettes des cellules (pile, batterie de voiture) | ✅ 2026-12-05, solo : batterie de voiture 1,00 → 0,98 pour 4 cellules ; recette des piles possible avec une pile neuve |
+| Avec Knox Retro Ray Gun : ses cellules dans le menu | ✅ 2026-12-05, solo : « Cellule d'énergie : 3 » dans l'infobulle d'« Insérer des cellules » |
 | Avec Knox Visitor : 1 à 2 Cellules à rayons dans la caisse K-7 | ⏳ |
 | Avec Knox Visitor : un générateur à rayons et un Cœur du Visiteur allumés dans la même maison : pas de fumées (pas de fatigue qui monte), fenêtre d'infos sans avertissement (corrigé en 0.2.2, `technique.md` § 11) | ✅ bâtiment pas toxique d'après le serveur (2026-12-05, multijoueur local) ; ⏳ fatigue et fenêtre d'infos |
 | Le carton 58-K à l'usine de radios de Louisville (12552, 3700) ; double-clic = 12 cellules ; au sol, l'aspect d'un colis | ⏳ (usine visitée le 2026-12-04, pas de carton trouvé : ≈ 9,3 % par meuble, pas encore un problème) |
